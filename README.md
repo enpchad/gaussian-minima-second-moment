@@ -42,7 +42,7 @@ The expected last line is `All checks passed.` The script checks finite inequali
 
 ### Attribution and citation
 
-**enpchad** initiated and coordinated the project. OpenAI Codex generated the mathematical arguments, manuscript and code. The paper has no author byline. See the [disclosure](AI_DISCLOSURE.md) for the division of work and review status.
+I initiated and coordinated the project. OpenAI Codex generated the mathematical arguments, manuscript and code. See the [disclosure](AI_DISCLOSURE.md) for the division of work and review status.
 
 To cite the unsigned manuscript, start with the title.
 
