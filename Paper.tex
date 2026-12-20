@@ -75,7 +75,7 @@ We present a proposed proof that the least possible expectation of the smallest 
 
 \section*{Introduction}
 \pdfbookmark[1]{Introduction}{intro}
-How should one arrange $n$ linear hyperplanes to minimize the mean squared error of approximating a Gaussian point by a point in their union? The distance to the nearest hyperplane is the smallest absolute projection onto their unit normals. The correlations of these projections are free subject only to positive semidefiniteness of their correlation matrix.
+How should one arrange $n$ linear hyperplanes to minimize the mean squared error of approximating a standard Gaussian point by a point in their union? The distance to the nearest hyperplane is the smallest absolute projection onto their unit normals. The correlations of these projections are free subject only to positive semidefiniteness of their correlation matrix.
 
 Litvak \cite[Conjecture~5.1]{Litvak} proposed the vertices of a regular simplex as optimal normals for every positive moment. Kunisky \cite[Theorem~2.2]{Kunisky} disproved this for the second moment with just four variables and proposed a planar configuration in its place. We call $n$ lines in one plane with successive angles $\pi/n$ the \emph{regular grid}. The choice of signs for their direction vectors is immaterial.
 
@@ -102,16 +102,16 @@ Write $m=\min_i |X_i|$ and let $m_*$ be its counterpart on the grid. The compari
        \exp\!\left(-\frac{z^2}{2\sin^2 v}\right)\dd v
  \qquad(z>0).
 \]
-The formula follows by conditioning on the angle to the nearest hyperplane in the plane of the normals. Integration against $2z\dd z$ would give the inequality in Theorem~\ref{main}. We prove the integrated inequality directly. A single integral does not provide a pointwise comparison. The geometric counting argument of Section~\ref{sec:small} proves the distributional inequality in the low dimensions specified in the abstract, even with separate thresholds and the appropriate reference law.
+Conditioning on the angle to the nearest hyperplane in the plane of the grid gives the formula. Integrating against $2z\dd z$ would give the bound in Theorem~\ref{main}. We prove the bound directly. A single integral does not imply a pointwise comparison. Section~\ref{sec:small} proves the comparison for rank at most four or $n\le5$, with an explicit bound $\mathcal L(t)$ for separate thresholds.
 
 \pa{Scale of the problem}
 The union bound for the $n$ strips gives $\PP(m>z)\ge(1-n\sqrt{2/\pi}\,z)_+$ and hence $\E m^2\ge\pi/(6n^2)$, whereas $n^2f_n\to\pi^2/6$. The difference comes from unavoidable overlaps. We measure them at a width depending on the radius of a planar projection. If the cost is at most $f_n$, there is little room for gaps and overlaps. This constrains the distribution of projected directions. The constraint alone does not force coplanarity. At a minimum we derive a competing constraint by translating the Gaussian within cells and using stationarity.
 
 \pa{Related work}
-Small thresholds at fixed size and optimality in the plane are treated in \cite{Small}. Local stability at fixed size for exponents greater than one is studied in \cite{Local}. Identities relating the second moment to volumes of convex hulls are proposed in \cite{Hull}. Holm \cite{Holm} reports the all-threshold comparison for $n\le3$ and, for each fixed $n\ge3$, local optimality and global comparisons for sufficiently small or large thresholds and sufficiently high moments. The latter moment result gives no uniform conclusion at exponent two. The proof of Theorem~\ref{main} is independent of these manuscripts. Section~\ref{sec:last} discusses the connection with ordinary volume and the limitations of our argument.
+See \cite{Local} for the planar case and local stability at fixed $n\ge3$ and order $p>1$, and \cite{Small} for small thresholds. For fixed $n\ge3$, Badalov \cite{Badalov} and Holm \cite{Holm} report comparisons at small and large thresholds and local optimality at all thresholds. Holm also reports all thresholds for $n\le3$ and global bounds at sufficiently high moment orders, without a general conclusion at order two. In rank at most three, \cite{RankThree} reports a spherical comparison at all common widths, implying the Gaussian one by radial integration. Our proof of Theorem~\ref{main} uses none of these claims. Section~\ref{sec:last} discusses the volume identities in \cite{Hull}.
 
 \pa{Guide to the proof}
-Proposition~\ref{branches} isolates the three estimates required for six or more variables. Sections~\ref{sec:low} and~\ref{sec:high} can be read independently of each other after Section~\ref{sec:cut}. For smaller sizes, only the opening observations of Section~\ref{sec:setup} are needed before Section~\ref{sec:small}. The finite checks described throughout the proof are collected in the file \texttt{check.py}. The appendix explains how to run it. All decimals in inequalities denote exact rational numbers.
+For $n\ge6$, Proposition~\ref{branches} splits the proof into three parts. After Sections~\ref{sec:setup} and~\ref{sec:cut}, read Section~\ref{sec:near} for (i), Sections~\ref{sec:trans} and~\ref{sec:low} for (ii), and Sections~\ref{sec:high} to~\ref{sec:compare} for (iii). For $n\le5$, read Section~\ref{sec:setup} up to stationarity, then Section~\ref{sec:small}. The appendix describes \texttt{check.py}. Decimals in inequalities are exact.
 
 \section{Two measures of dispersion for a system of lines}\label{sec:setup}
 
@@ -142,7 +142,7 @@ In rank two, let $h_i$ be the gaps between consecutive zeros on a semicircle, in
 \[
  F=\frac1\pi\sum_i(h_i-\sin h_i)\ge f ,
 \]
-with equality precisely for $h_i=t$ by strict convexity. The formula includes rank one. On the regular grid, in the cell of $i$, let $x=X_i$ and let $Y$ be the absolute value of the perpendicular projection in the plane. On this cell the signs of the other projections are fixed once we choose the half-plane. The components parallel to $u_i$ cancel in their signed sum, and $\sum_{j=1}^{n-1}\sin(jt)=\cot a$. Thus $h=|x|+Y\cot a$. The relative angle is uniform between $-a$ and $a$, so $\E |x|Y=b/a$ for the minimizing index. Consequently $\E hm=1$, $\E Y^2=2-f$ and $A=A_*$.
+with equality precisely for $h_i=t$ by strict convexity. The gap formula includes rank one. See also \cite[Proposition~2.1]{Local}. On the regular grid, in the cell of $i$, let $x=X_i$ and let $Y$ be the absolute value of the perpendicular projection in the plane. On this cell the signs of the other projections are fixed once we choose the half-plane. The components parallel to $u_i$ cancel in their signed sum, and $\sum_{j=1}^{n-1}\sin(jt)=\cot a$. Thus $h=|x|+Y\cot a$. The relative angle is uniform between $-a$ and $a$, so $\E |x|Y=b/a$ for the minimizing index. Consequently $\E hm=1$, $\E Y^2=2-f$ and $A=A_*$.
 
 \paragraph{Reduction to a minimum.}
 Compactness of the product of spheres and domination by $\|G\|^2$ ensure that $F$ attains a minimum. No line can occur twice there. Otherwise the rank would be at most $n-1$, and replacing a copy by an independent coordinate would strictly lower $F$, since the minimum of the other absolute projections is almost surely positive. Thus the cells $C_i=\{ |X_i|<|X_j|\text{ for every }j\ne i\}$ partition the space up to a null set. Put $m_i=\E X_i^2\ind_{C_i}$. Tangential variations in $u_i$ give
@@ -461,7 +461,7 @@ Almost everywhere uniqueness and domination by a sum of translated Gaussian boun
 \end{proof}
 
 \paragraph{The fiber of the minimum.}
-Condition on the minimizing index $i$ and $Y_i=G-X_i u_i$. For $x=X_i$, the cell condition is $|x|\le|u_j\cdot Y_i+\rho_j x|$ for each $j\ne i$, where $\rho_j=u_j\cdot u_i$. The sign of this last projection is $\epsilon_j=\sgn(u_j\cdot Y_i)$ throughout the interval. Since $|\rho_j|<1$, the law of $x$ is standard normal restricted to $[-B,D]$ with
+Condition on the minimizing index $i$ and $Y_i=G-X_i u_i$. For $x=X_i$, the cell condition is $|x|<|u_j\cdot Y_i+\rho_j x|$ for each $j\ne i$, where $\rho_j=u_j\cdot u_i$. Including the endpoints does not change the conditional law. The sign of this last projection is $\epsilon_j=\sgn(u_j\cdot Y_i)$ throughout the interval. Since $|\rho_j|<1$, the law of $x$ is standard normal restricted to $[-B,D]$ with
 \[
  D=\min_{j\ne i}\frac{|u_j\cdot Y_i|}{1-\epsilon_j\rho_j},\qquad
  B=\min_{j\ne i}\frac{|u_j\cdot Y_i|}{1+\epsilon_j\rho_j}.
@@ -575,7 +575,7 @@ We apply the same argument twice. Put $d_0=1-q-\beta q^2-\eta q^3$, $w=1-d_0$, $
  10 B_0^2&\ge4q(4-2\sigma q).
 \end{aligned}
 \]
-To check each sign substitute $q=(2/9)y/(1+y)$ in the difference and multiply by $(1+y)$ to the power of the degree. All coefficients are nonnegative, as verified in \texttt{fibre}.
+For each difference $P$, substitute $q=(2/9)y/(1+y)$ and multiply by $(1+y)^N$, where $N\ge\deg P$ is the coefficient list length minus one. The coefficients are nonnegative by \texttt{fibre}. Continuity gives the endpoint.
 
 Assume $lp\le1-4q-\ell q^2$. When $v\ge d_0$,
 \[
@@ -934,7 +934,7 @@ In particular, for $0<d\le0.08$,
 \end{equation}
 \end{lemma}
 
-Indeed $\E_\nu[(N_b-1)e^{2\ii k\phi}]=\moy{e^{2\ii k\theta_i}Q_k(e_i)}$ in the coordinates of Section~\ref{sec:near}, by symmetry of the sine component. Use \eqref{cd} and \eqref{harm}. The exact value at $e=0$ avoids a constant term that would be too large near the plane. We prove \eqref{harm} in the rest of this section.
+Indeed $\E_\nu[(N_b-1)e^{2\ii k\phi}]=\moy{e^{2\ii k\theta_i}Q_k(e_i)}$ in the coordinates of Section~\ref{sec:near}, by symmetry of the sine component. Here $X_i/R=r_i\sin(\phi-\theta_i)+v_i\cdot Y/R$ also covers $r_i=0$, when $Q_k(1)=0$. Use \eqref{cd} and \eqref{harm}. The exact value at $e=0$ avoids a constant term that would be too large near the plane. We prove \eqref{harm} in the rest of this section.
 
 \subsection{Expansion in the width}
 
@@ -1073,7 +1073,7 @@ Here are the details of the certificate \texttt{Efini}. All parameters are speci
  0.432/n^3,\quad 0.005,\quad0.01,\quad0.05,\quad
  0.08,\quad0.14,\quad0.23,\quad0.50,\quad1.
 \]
-On $[l,r]$ choose $\omega=\min(0.93,\gamma(lr)^{1/4})$, $\gamma=1.94$ if $n<10$, $1.86$ otherwise, rounding successive roots and the product upwards. The only requirement on this choice for the validity of the test is $0<\omega<1$. The chosen value is held fixed throughout the segment.
+Start with $\omega=\min(0.93,\gamma(lr)^{1/4})$, $\gamma=1.94$ for $n<10$, $1.86$ otherwise. On the $10^{-22}$ grid use the next strictly larger point for each square root and the ceiling for the product before capping. Only $0<\omega<1$ and constancy on $[l,r]$ matter.
 
 \paragraph{Normalized costs.}
 Divide costs by $8b^{3/2}/(3\pi)$. For $J_-,J_+,J(b)$ use $w=\omega,-\omega,0$ respectively. The normalized cost equals
@@ -1223,7 +1223,7 @@ Notation in this section is independent of that in Sections~\ref{sec:cut} throug
  \mathcal L(t)=\E\left(1-\frac2\pi\sum_i
       \arcsin\min(1,t_i/R_2)\right)_+,\qquad R_2\sim\chi_2.
 \]
-At equal thresholds this is the survival probability on the grid, by integration over the circle.
+At equal thresholds this is survival on the grid. For separate thresholds a planar system attaining the bound may depend on their ratios. For $n\ge2$ choose the unique $r>\max_i t_i$ with $\sum_i\arcsin(t_i/r)=\pi/2$. Center the zeros in successive arcs of lengths $2\arcsin(t_i/r)$ tiling the projective circle. The strips cover at smaller radii and have disjoint interiors at larger radii.
 
 \begin{proposition}\label{lowrank}
 If the normals have rank at most four, or if $n\le5$, the survival probability at these thresholds is at least $\mathcal L(t)$. For any fixed system of distinct lines of rank greater than two, the common-threshold comparison is strict at all sufficiently small positive thresholds.
@@ -1307,7 +1307,7 @@ Convexity extends to both endpoints. Apply \eqref{loi4} to $(X_1,\ldots,X_4,Y)$ 
 \paragraph{Equality.}
 For $n\le5$, integrating \eqref{loi4} at a common threshold against $2t\dd t$ gives the bound on $F$. It remains to show that for distinct lines of rank greater than two, survival is strictly greater than the reference at least near zero.
 
-Let $N$ count the strips $|X_i|\le t$ and let $\Omega(t)=\E(N-1)_+$. Survival equals $1-nH(t)+\Omega(t)$. For each plane $P$ spanned by a pair, let $k_P$ be the number of lines it contains and $\delta_{P,j}$ their successive projective gaps. Up to an error $O(t^3)$, $\Omega$ is the sum of the excesses computed separately in these planes. Indeed if the covered normals span two dimensions, they determine the unique plane with positive excess. If they span three or more, one of finitely many independent triples is covered, an event of probability $O(t^3)$ by boundedness of its joint density. Constants here may depend on the fixed family.
+Compare \cite[Section~1]{Small} for this argument by planes. Let $N$ count the strips $|X_i|\le t$ and let $\Omega(t)=\E(N-1)_+$. Survival equals $1-nH(t)+\Omega(t)$. For each plane $P$ spanned by a pair, let $k_P$ be the number of lines it contains and $\delta_{P,j}$ their successive projective gaps. Up to an error $O(t^3)$, $\Omega$ is the sum of the excesses computed separately in these planes. Indeed if the covered normals span two dimensions, they determine the unique plane with positive excess. If they span three or more, one of finitely many independent triples is covered, an event of probability $O(t^3)$ by boundedness of its joint density. Constants here may depend on the fixed family.
 
 At radius $R$ in the plane, the angular excess is the sum of the terms
 $(2\arcsin\min(1,t/R)-\delta_{P,j})_+/\pi$, by measuring the gaps and adding the total arc length minus the length of the projective circle. Substituting $R=tx$ and using dominated convergence gives
@@ -1326,12 +1326,12 @@ We record a consequence that depends on an identity external to this paper. For 
  K=\operatorname{conv}\bigcup_{i=1}^n(\mathbb S^{D-1}\cap u_i^\perp),
  \qquad \kappa_D=\operatorname{Vol}_D(B^D).
 \]
-The manuscript \cite{Hull} gives the identity
-$\operatorname{Vol}_D(K)=\kappa_D(1-F)-\mathcal R_D$ with $\mathcal R_D\ge0$, vanishing for coplanar normals. Assuming this identity, Theorem~\ref{main} gives
+Theorem~1.1 of \cite{Hull} gives the identity
+$\operatorname{Vol}_D(K)=\kappa_D(1-F)-\mathcal R_D$ with $\mathcal R_D\ge0$, vanishing for coplanar normals. Under this identity, Theorem~\ref{main} supplies the hypothesis of \cite[Corollary~1.3]{Hull}, giving
 \[
  \operatorname{Vol}_D(K)\le\kappa_D\,\frac n\pi\sin(\pi/n).
 \]
-The grid attains the bound and equality in volume forces $F=f_n$, hence the grid. The same argument applies to the identity $V_2(K)=\pi(D-1-F)$ in \cite{Hull} for the second intrinsic volume. Neither deduction enters Theorem~\ref{main}. Maximizing the volume of this hull is distinct from the problem of measuring a union of spherical zones of prescribed width.
+The grid attains the bound and equality in volume forces $F=f_n$, hence the grid. Assuming also the Steiner-normalized identity $V_2(K)=\pi(D-1-F)$ of \cite[Proposition~1.2]{Hull}, we obtain $V_2(K)\le\pi(D-2)+n\sin(\pi/n)$ with the same equality cases. Neither deduction enters Theorem~\ref{main}. Maximizing the volume of this hull is distinct from the problem of measuring a union of spherical zones of prescribed width.
 
 \pa{Moments and thresholds}
 The normalization \eqref{bang} holds for every configuration. Condition \eqref{sta} enters at a minimum of the quadratic cost. Applying the method to a different cost requires a new variational condition. In particular our proof does not give the comparison at every threshold in rank greater than four with six or more variables. The comparison for all strictly positive moment orders is also a separate question.
@@ -1364,5 +1364,8 @@ The expected final line is \texttt{All checks passed.} The computations establis
 \bibitem{Hull} cyclemath (ed.), \emph{Convex hulls of great subspheres and Gaussian minima}, version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.22783390}{doi:10.5281/zenodo.22783390}.
 
 \bibitem{Holm} A.~Holm, \emph{Spherical zones, Gaussian minima, and Kunisky's volumetric zone conjecture}, preprint, version V1.0 (18 December 2026). \href{https://doi.org/10.5281/zenodo.25369114}{doi:10.5281/zenodo.25369114}.
+\bibitem{Badalov} E.~Badalov, \emph{Uniform endpoint comparisons for Gaussian minima and spherical zones}, preprint, version 1 (2026). \href{https://doi.org/10.6084/m9.figshare.35185513.v1}{doi:10.6084/m9.figshare.35185513.v1}.
+
+\bibitem{RankThree} cyclemath (ed.), \emph{The volumetric zone conjecture in rank at most three}, online manuscript, version 0.1 (14 December 2026). \href{https://github.com/cyclemath/volumetric-zone-conjecture/blob/97348cc03940efe3b346a093209f48235c4aa685/volumetric_zone_conjecture_v0.1.tex}{version 97348cc0}.
 \end{thebibliography}
 \end{document}
