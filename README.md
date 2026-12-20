@@ -12,8 +12,8 @@ How should you arrange *n* hyperplanes through the origin to minimize the mean s
 For $n\ge 2$, let $X_1,\ldots,X_n$ be centered, jointly Gaussian random variables of unit variance. The correlation matrix may be singular. Theorem 1 proposes the sharp bound
 
 $$
-\mathbb{E}\!\left[\min_{1\le i\le n} X_i^2\right]
-\ge 1-\frac{n}{\pi}\sin\!\left(\frac{\pi}{n}\right).
+\mathbb{E}\left[\min_{1\le i\le n} X_i^2\right]
+\ge 1-\frac{n}{\pi}\sin\left(\frac{\pi}{n}\right).
 $$
 
 The claimed equality cases, up to sign changes and permutation, have the form
