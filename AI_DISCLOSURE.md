@@ -4,7 +4,7 @@
 
 ## Human contribution
 
-The project coordinator uses the pseudonym **enpchad**. The coordinator selected the problem, set the research goals, directed the work through prompts, allocated computational resources and requested checks and consolidation of the results. The pseudonym identifies the coordinator of the investigation. The manuscript carries no personal author byline.
+I selected the problem, set the research goals, directed the work through prompts, allocated computational resources and requested checks and consolidation of the results.
 
 ## AI contribution
 
@@ -20,4 +20,4 @@ These checks can share errors across sessions. The project makes no claim of ind
 
 ## How to cite this work
 
-Please cite the [unsigned manuscript by title](README.md#attribution-and-citation) and identify the version consulted. The repository name in [CITATION.cff](CITATION.cff) identifies the project behind the verification software. The manuscript date denotes this revision. It does not establish a date of public deposit.
+Please cite the [unsigned manuscript by title](README.md#attribution-and-citation) and identify the version consulted. The repository name in [CITATION.cff](CITATION.cff) identifies the project behind the verification software.
