@@ -1,79 +1,53 @@
 # The minimum of squared Gaussian projections
 ## Sharp bound and equality cases
 
-This repository contains an AI-generated mathematical research
-manuscript concerning Gaussian minima and a conjecture proposed
-by Dmitriy Kunisky in 2026.
+**AI-generated mathematical preprint · 20 December 2026 · Awaiting independent review**
 
-**Status — Unrefereed preprint. Independent mathematical
-verification is welcome.**
+[Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Check the constants](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md)
 
-## Main result
+How should you arrange *n* hyperplanes through the origin to minimize the mean squared distance from a standard Gaussian point to the nearest hyperplane? The proposed answer puts all the normals in one plane and spaces their lines equally.
 
-The manuscript presents a proof of the following inequality.
+### Main claim
 
-Let X₁, ..., Xₙ be jointly Gaussian centered random variables
-with unit variances and arbitrary correlations, including
-singular covariance matrices. For every n ≥ 2,
+For $n\ge 2$, let $X_1,\ldots,X_n$ be centered, jointly Gaussian random variables of unit variance. The correlation matrix may be singular. Theorem 1 proposes the sharp bound
 
 $$
-\mathbb{E}\left[\min_{1\leq i\leq n} X_i^2\right]
-\geq 1-\frac{n}{\pi}\sin\left(\frac{\pi}{n}\right).
+\mathbb{E}\!\left[\min_{1\le i\le n} X_i^2\right]
+\ge 1-\frac{n}{\pi}\sin\!\left(\frac{\pi}{n}\right).
 $$
 
-Equality is attained by the planar configuration of n equally
-spaced lines, with a complete characterization of equality cases.
+The claimed equality cases, up to sign changes and permutation, have the form
 
-The manuscript also presents a survival probability comparison
-for configurations of rank at most four or with at most five
-variables.
+$$
+X_i=G_1\cos(i\pi/n)+G_2\sin(i\pi/n),\qquad i=1,\ldots,n,
+$$
 
-The general stochastic domination conjecture remains open
-within this research project.
+where $G_1$ and $G_2$ are independent standard normal variables.
 
-## Files
+### Scope
 
-- [Manuscript](Paper.pdf)
-- [LaTeX source](Paper.tex)
-- [Exact arithmetic verification script](check.py)
-- [AI usage and research methodology](AI_DISCLOSURE.md)
+[Kunisky's Conjecture 3.1](https://arxiv.org/abs/2605.02023) asks for a comparison of the survival probabilities of the minimum absolute projection at **every** positive threshold. Integrating such a comparison would give the second-moment inequality. The converse does not follow.
 
-## Reproducibility
+This manuscript addresses the second moment in all sizes and ranks. Proposition 7 also treats the survival comparison when $n\le 5$ **or** the correlation matrix has rank at most four. The general all-threshold comparison remains outside the scope of the proposed proof.
 
-The numerical certificates can be reproduced with Python 3.10
-or later, using only the standard library.
+### Reproduce the arithmetic
 
-Run the following command with assertions enabled.
+From the repository root, run [the script](check.py) with Python 3.10 or later and assertions enabled.
 
-    python -B check.py
+```sh
+python -B check.py
+```
 
-The expected final output is `All checks passed.`
+The expected last line is `All checks passed.` The script checks finite inequalities in exact arithmetic. The analytical reductions and equality cases require mathematical review. The [verification guide](VERIFICATION.md) maps each check to the paper and gives instructions for building the PDF.
 
-The program verifies the finite arithmetic inequalities used
-in the manuscript. Independent verification of the mathematical
-arguments remains necessary.
+### Attribution and citation
 
-## Research methodology
+**enpchad** initiated and coordinated the project. OpenAI Codex generated the mathematical arguments, manuscript and code. The paper has no author byline. See the [disclosure](AI_DISCLOSURE.md) for the division of work and review status.
 
-The mathematical research, proof development and manuscript
-preparation were primarily carried out by AI through OpenAI
-Codex.
+To cite the unsigned manuscript, start with the title.
 
-The human contributor initiated and coordinated the research
-project and supervised its progression.
+> *The minimum of squared Gaussian projections. Sharp bound and equality cases.* AI-generated mathematical preprint, manuscript dated 20 December 2026. Project coordinated by enpchad. [Repository](https://github.com/enpchad/gaussian-minima-second-moment).
 
-This repository is intended to facilitate public scrutiny,
-reproducibility and the dissemination of mathematical results.
+The [citation metadata](CITATION.cff) cover the verification software. For a precise reference, include the commit identifier of the version you used.
 
-## References
-
-Dmitriy Kunisky (2026).
-A revision of Litvak's conjecture on Gaussian minima
-and a volumetric zone conjecture.
-
-https://arxiv.org/abs/2605.02023
-
-## Feedback
-
-Corrections, independent verification and mathematical
-discussion are welcome through GitHub Issues.
+To report a possible error, please give the section, equation or function, the step you question, and any calculation or example that illustrates the issue.
