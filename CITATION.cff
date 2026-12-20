@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Exact arithmetic checks for The minimum of squared Gaussian projections"
+message: >-
+  Cite this record for the verification software. For the unsigned
+  mathematical preprint, use the title and manuscript date in README.md.
+authors:
+  - name: "enpchad/gaussian-minima-second-moment"
+contact:
+  - alias: "enpchad"
+repository-code: "https://github.com/enpchad/gaussian-minima-second-moment"
+abstract: >-
+  Python code for checking finite inequalities in the proposed proof of the
+  sharp second-moment bound for Gaussian minima. OpenAI Codex generated the
+  code in a project coordinated by enpchad. The script uses exact rational
+  arithmetic and covers the calculations listed in Appendix A.
+keywords:
+  - Gaussian minima
+  - rational arithmetic
+  - probability
+  - convex geometry
+  - Python

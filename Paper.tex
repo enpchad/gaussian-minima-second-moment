@@ -1,0 +1,1368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,xcolor}
+\usepackage[unicode,pdfencoding=auto,bookmarksdepth=2]{hyperref}
+% Keep the distributed PDF independent of local build paths and timestamps.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\geometry{left=24mm,right=24mm,top=25mm,bottom=26mm,headheight=15pt,headsep=6mm}
+\definecolor{ink}{HTML}{143C50}
+\definecolor{accent}{HTML}{006458}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+  pdftitle={The minimum of squared Gaussian projections. Sharp bound and equality cases},
+  pdfsubject={AI-generated mathematical preprint. Version of 20 December 2026. No independent peer review.},
+  pdfkeywords={Gaussian minima, second moment, correlation matrices, hyperplane approximation},
+  pdfauthor={},pdflang={en}}
+\ifdefined\pdfgentounicode\input{glyphtounicode}\pdfgentounicode=1\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,d}
+\newcommand{\ph}{\varphi}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\moy}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\pa}[1]{\paragraph{#1.}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.3pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{2.8em}
+\setcounter{tocdepth}{1}
+\clubpenalty=5500
+\widowpenalty=5500
+\displaywidowpenalty=4000
+\pagestyle{myheadings}
+\markright{\normalfont\small\sffamily\color{ink}The minimum of squared Gaussian projections\hfill}
+\raggedbottom
+\newcommand{\paperfirst}{%
+ \thispagestyle{plain}%
+ \noindent{\footnotesize\sffamily\bfseries\color{accent}PROBABILITY AND CONVEX GEOMETRY\hfill
+ PREPRINT\enspace/\enspace 20 DECEMBER 2026}\par
+ \vspace{-2pt}\noindent{\color{accent}\rule{\linewidth}{0.7pt}}\par
+ \begin{center}
+ {\LARGE\bfseries\color{ink}The minimum of squared Gaussian projections\par}
+ \vspace{3pt}
+ {\large\color{ink}Sharp bound and equality cases\par}
+ \end{center}}
+\newcommand{\cut}{\mathcal J}
+\newcommand{\gref}{\mathcal G}
+
+\begin{document}
+\paperfirst
+\noindent\begingroup\setlength{\fboxsep}{8pt}%
+\colorbox{accent!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\small\sffamily\color{ink}\textbf{AI-generated preprint.}
+A human coordinator chose the problem and directed the investigation.
+OpenAI Codex generated the mathematical arguments, manuscript and verification code.
+The results have undergone internal checks only. Independent review is welcome.}}\endgroup\par
+\begin{abstract}
+We present a proposed proof that the least possible expectation of the smallest square in a family of $n$ jointly Gaussian random variables with zero means and unit variances is $1-(n/\pi)\sin(\pi/n)$. Equality characterizes $n$ equally spaced lines in a plane. The argument compares two estimates for the second moment of the average absolute projection. One uses the Gaussian density on the cells where a given projection attains the minimum. The other uses the covering multiplicity of a system of strips and its Fourier coefficients. Near a plane we estimate the displacement of intervals directly. We also give a separate survival probability comparison for rank at most four or for at most five variables. Finite calculations in rational arithmetic check the constants.
+\end{abstract}
+
+\section*{Introduction}
+\pdfbookmark[1]{Introduction}{intro}
+How should one arrange $n$ linear hyperplanes to minimize the mean squared error of approximating a Gaussian point by a point in their union? The distance to the nearest hyperplane is the smallest absolute projection onto their unit normals. The correlations of these projections are free subject only to positive semidefiniteness of their correlation matrix.
+
+Litvak \cite[Conjecture~5.1]{Litvak} proposed the vertices of a regular simplex as optimal normals for every positive moment. Kunisky \cite[Theorem~2.2]{Kunisky} disproved this for the second moment with just four variables and proposed a planar configuration in its place. We call $n$ lines in one plane with successive angles $\pi/n$ the \emph{regular grid}. The choice of signs for their direction vectors is immaterial.
+
+\begin{theorem}\label{main}
+Let $n\ge2$ and let $X_1,\ldots,X_n$ be jointly Gaussian with zero means and unit variances. The correlation matrix may be singular. Then
+\[
+ \boxed{\displaystyle \E\min_{1\le i\le n}X_i^2\ \ge\
+                 f_n:=1-\frac n\pi\sin\frac\pi n .}
+\]
+Equality holds if and only if, up to sign changes and a permutation, the family has the law of
+\[
+  \big(G_1\cos(i\pi/n)+G_2\sin(i\pi/n)\big)_{i=1}^n ,
+\]
+where $G_1,G_2$ are independent standard normal variables.
+\end{theorem}
+
+In particular, in any Euclidean space of dimension $D\ge2$, the optimal hyperplanes share a subspace of codimension two. They divide its orthogonal complement into $2n$ equal sectors. On the unit sphere with uniform probability measure, the least mean squared Euclidean distance to the union of the hyperplanes is $f_n/D$, by independence of Gaussian direction and radius. The equality configurations are the same.
+
+\pa{The distributional question}
+Write $m=\min_i |X_i|$ and let $m_*$ be its counterpart on the grid. The comparison proposed in \cite[Conjecture~3.1]{Kunisky} is
+\[
+ \PP(m>z)\ \ge\ \PP(m_*>z)
+ =\frac{2n}\pi\int_0^{\pi/(2n)}
+       \exp\!\left(-\frac{z^2}{2\sin^2 v}\right)\dd v
+ \qquad(z>0).
+\]
+The formula follows by conditioning on the angle to the nearest hyperplane in the plane of the normals. Integration against $2z\dd z$ would give the inequality in Theorem~\ref{main}. We prove the integrated inequality directly. A single integral does not provide a pointwise comparison. The geometric counting argument of Section~\ref{sec:small} proves the distributional inequality in the low dimensions specified in the abstract, even with separate thresholds and the appropriate reference law.
+
+\pa{Scale of the problem}
+The union bound for the $n$ strips gives $\PP(m>z)\ge(1-n\sqrt{2/\pi}\,z)_+$ and hence $\E m^2\ge\pi/(6n^2)$, whereas $n^2f_n\to\pi^2/6$. The difference comes from unavoidable overlaps. We measure them at a width depending on the radius of a planar projection. If the cost is at most $f_n$, there is little room for gaps and overlaps. This constrains the distribution of projected directions. The constraint alone does not force coplanarity. At a minimum we derive a competing constraint by translating the Gaussian within cells and using stationarity.
+
+\pa{Related work}
+Small thresholds at fixed size and optimality in the plane are treated in \cite{Small}. Local stability at fixed size for exponents greater than one is studied in \cite{Local}. Identities relating the second moment to volumes of convex hulls are proposed in \cite{Hull}. Holm \cite{Holm} reports the all-threshold comparison for $n\le3$ and, for each fixed $n\ge3$, local optimality and global comparisons for sufficiently small or large thresholds and sufficiently high moments. The latter moment result gives no uniform conclusion at exponent two. The proof of Theorem~\ref{main} is independent of these manuscripts. Section~\ref{sec:last} discusses the connection with ordinary volume and the limitations of our argument.
+
+\pa{Guide to the proof}
+Proposition~\ref{branches} isolates the three estimates required for six or more variables. Sections~\ref{sec:low} and~\ref{sec:high} can be read independently of each other after Section~\ref{sec:cut}. For smaller sizes, only the opening observations of Section~\ref{sec:setup} are needed before Section~\ref{sec:small}. The finite checks described throughout the proof are collected in the file \texttt{check.py}. The appendix explains how to run it. All decimals in inequalities denote exact rational numbers.
+
+\section{Two measures of dispersion for a system of lines}\label{sec:setup}
+
+Write $X_i=u_i\cdot G$, with $u_i$ unit vectors and $G$ standard Gaussian in dimension $n$. Every correlation matrix admits such a factorization. Set
+\[
+ m=\min_i |X_i|,\quad F=\E m^2,\quad h=\sum_i|X_i|,\quad
+ A=\E(h/n)^2,\quad M=\frac1n\sum_i u_i u_i^\top .
+\]
+Let $\lambda_1\ge\lambda_2\ge\cdots$ be the eigenvalues of $M$ and let $P$ be the plane spanned by two leading orthonormal eigenvectors. We identify $P$ with its orthogonal projector. In an eigenbasis write
+\[
+ u_i=(r_i e^{\ii\theta_i},v_i),\quad e_i=\|v_i\|^2=1-r_i^2,\quad
+ d=\moy{e_i}=1-\lambda_1-\lambda_2,\qquad \delta=\lambda_1-\lambda_2 .
+\]
+Maximizing the trace over rank two projectors shows that $d$ is the least mean squared distance of the $u_i$ to a plane. Indeed, in an eigenbasis $\tr(PM)=\sum_j\lambda_j P_{jj}$ with $0\le P_{jj}\le1$ and $\sum_j P_{jj}=2$. Any choice of a principal plane in the event of ties will do.
+Angle brackets denote uniform averages over the indices. If $r_i=0$ we choose $\theta_i$ arbitrarily. The two projection identities we will need are
+\begin{equation}
+ \moy{r_i^2 e^{2\ii\theta_i}}=\delta,\qquad
+ \moy{r_i e^{\ii\theta_i}v_i}=0.                                  \label{prj}
+\end{equation}
+Write
+\[
+ t=\pi/n,\quad a=t/2,\quad s=\sin a,\quad b=s^2,\quad R=\|PG\|,
+ \qquad f=f_n,\quad A_*=\frac{2-f}{n^2 b}.
+\]
+
+\subsection{The grid and the stationarity condition}
+In rank two, let $h_i$ be the gaps between consecutive zeros on a semicircle, including repetitions. On each interval the cost divided by $R^2$ is the squared sine of the distance to the nearer endpoint. Its integral over a gap of length $h_i$ is $(h_i-\sin h_i)/2$. Since $\E R^2=2$,
+\[
+ F=\frac1\pi\sum_i(h_i-\sin h_i)\ge f ,
+\]
+with equality precisely for $h_i=t$ by strict convexity. The formula includes rank one. On the regular grid, in the cell of $i$, let $x=X_i$ and let $Y$ be the absolute value of the perpendicular projection in the plane. On this cell the signs of the other projections are fixed once we choose the half-plane. The components parallel to $u_i$ cancel in their signed sum, and $\sum_{j=1}^{n-1}\sin(jt)=\cot a$. Thus $h=|x|+Y\cot a$. The relative angle is uniform between $-a$ and $a$, so $\E |x|Y=b/a$ for the minimizing index. Consequently $\E hm=1$, $\E Y^2=2-f$ and $A=A_*$.
+
+\paragraph{Reduction to a minimum.}
+Compactness of the product of spheres and domination by $\|G\|^2$ ensure that $F$ attains a minimum. No line can occur twice there. Otherwise the rank would be at most $n-1$, and replacing a copy by an independent coordinate would strictly lower $F$, since the minimum of the other absolute projections is almost surely positive. Thus the cells $C_i=\{ |X_i|<|X_j|\text{ for every }j\ne i\}$ partition the space up to a null set. Put $m_i=\E X_i^2\ind_{C_i}$. Tangential variations in $u_i$ give
+\[
+ \E X_i G\ind_{C_i}=m_i u_i .
+\]
+Indeed, the difference quotients are bounded by a constant times $\|G\|^2$. The almost everywhere gradient of $m^2$ is $2\sum_i X_i u_i\ind_{C_i}$. Integration by parts with $m^2G$, a locally Lipschitz function of polynomial growth, gives
+\begin{equation}
+ \E[m^2GG^\top]=F I+2\sum_i m_i u_i u_i^\top .
+                                                                    \label{sta}
+\end{equation}
+These identities hold even if the $u_i$ do not span the ambient space.
+
+\subsection{Three estimates for large systems}
+For $n\ge6$ we will prove the three assertions below. Applying them to the same minimizing configuration proves the theorem, since the grid gives $F\le f$ at a minimum.
+
+\begin{proposition}\label{branches}
+Suppose $n\ge6$. With $\kappa$ as in \eqref{kappas}, the following implications hold.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item If $n^3d\le0.432$ and $F\le f$, then $d=0$.
+\item If $n^3d\ge0.432$, $F\le f$ and \eqref{sta} holds for distinct lines, then $A>A_*-\kappa d$.
+\item If $n^3d\ge0.432$ and $F\le f$, then $A<A_*-\kappa d$.
+\end{enumerate}
+\end{proposition}
+Both bounds use the same $\kappa$. At a boundary either adjacent value may be used.
+\begin{equation}
+\begin{array}{c|ccc}
+ &d\le0.005 &0.005\le d\le0.01& d\ge0.01\\ \hline
+ n=6        &0.085&0.060&0.048\\
+ n=7        &0.085&0.060&0.036\\
+ n=8,9      &0.085&0.060&0.026\\
+ 10\le n\le39&0.085&0.060&0.020\\
+ n\ge40     &0.010&0.010&0.010
+\end{array}                                                       \label{kappas}
+\end{equation}
+Section~\ref{sec:near} proves the first assertion by measuring relative displacements of the endpoints of strips on circles parallel to the plane. For (ii), Sections~\ref{sec:trans} and~\ref{sec:low} analyze the density on the cells of the minimum. For (iii), Sections~\ref{sec:high} through~\ref{sec:compare} relate $A$ to the first two eigenvalues and the Fourier coefficients of the projected angles. Only (ii) requires stationarity. Both ranges include their common boundary $n^3d=0.432$.
+
+\section{The cost of a planar cutoff}\label{sec:cut}
+
+Throughout Sections~\ref{sec:cut} to~\ref{sec:compare} we assume $n\ge6$. For a positive semidefinite matrix $B$ of spectrum $b_1,b_2,0,\ldots,0$ and a unit vector $u$, put
+\[
+ \cut(B,u)=\E\pos{G^\top BG-(G\cdot u)^2}.
+\]
+Pointwise, $m^2\ge G^\top BG-\sum_i(G^\top BG-X_i^2)_+$. For $B=bP$ the grid attains equality because the strips $|X_i|\le sR$ tile the circle. Write $j(z,e)$ for the cost at $B=zP$, $e=\|(I-P)u\|^2$, and $J(z)=j(z,0)$. Then
+\begin{equation}
+ \begin{aligned}
+ \Delta&=n^2\E\left[\sum_i (bR^2-X_i^2)_+ -\max_i (bR^2-X_i^2)\right]\\
+ &=n^2(F-f)+n^2\sum_i(j(b,e_i)-J(b))\ge0,\qquad
+ nJ(b)=2b-f .
+ \end{aligned}                                                     \label{defcut}
+\end{equation}
+Taking the maximum without a positive part is essential for counting uncovered directions as well.
+
+The next tool bounds the cost of an oblique strip in terms of three orthogonal directions. We will allow unequal nonzero eigenvalues in Section~\ref{sec:compare}.
+
+\begin{lemma}\label{lem:cut}
+In eigenvector coordinates of $B$, write $p_1=u_1^2$, $p_2=u_2^2$, $p_3=1-p_1-p_2$ and let $w_j$ be the axes, the third chosen in the kernel. Then
+\begin{equation}
+ b_1+b_2\le2\sin^2(\pi/12)\quad\Longrightarrow\quad
+ \cut(B,u)\le\sum_{j=1}^3p_j\cut(B,w_j).                          \label{ell}
+\end{equation}
+Moreover $e\mapsto j(z,e)$ is convex for $0\le z\le1/10$.
+\end{lemma}
+
+\begin{proof}
+A rotation in the kernel reduces the problem to three coordinates, with $b_3=0$. First assume $b_1,b_2,p_3>0$ and $b_1+b_2\le1/5$. The compression of $B-uu^\top$ to $u^\perp$ is positive definite and the trace of the full matrix is negative. Its eigenvalues are thus $\ell_1,\ell_2,-q$ with $\ell_1,\ell_2,q>0$. The characteristic function of $Z=G^\top(B-uu^\top)G$ is $\chi(t)=D(-2\ii t)^{-1/2}$, taking the branch starting at one, where
+\[
+ D(y)=\prod_i(1+yb_i)-y\sum_i p_i\prod_{j\ne i}(1+yb_j).
+\]
+Transfer mass from $p_j$ to $p_i$ at fixed $p_k$. The derivative of the determinant is $y^2(b_i-b_j)(1+yb_k)$. Thus
+\[
+ \ddot\chi(t)=12t^4(b_i-b_j)^2\widetilde\chi(t),\qquad
+ \widetilde\chi(t)=(1-2\ii t b_k)^2D(-2\ii t)^{-5/2}.
+\]
+The cost equals $\E Z/2+\pi^{-1}\int_0^\infty(1-\Re\chi(t))\dd t/t^2$ by the cosine integral for the absolute value. The latter follows by integration by parts and $\int_0^\infty e^{-\epsilon v}\sin(v)\dd v/v=\arctan(1/\epsilon)$.
+On compact subsets where $p_3>0$, the absolute eigenvalues stay bounded away from zero, so $|D(-2\ii t)|$ grows as $|t|^3$ at infinity. The derivative of $D$ vanishes to order two at zero. We may differentiate twice under the integral.
+
+Two kinds of segments suffice. For $i,j=1,2$ the factor $\widetilde\chi$ is the characteristic function of $V-qW$ with $W\sim\chi_5^2$ and $V=\ell_1\chi_5^2+\ell_2\widetilde\chi_5^2$, all chi-squared variables independent. On an edge between $i\le2$ and the third vertex, $p_k=0$ and axis $k$ retains eigenvalue $b_k$. The numerator of $\widetilde\chi$ removes four degrees of freedom on that axis. Now $V=\ell\chi_5^2+b_k\chi_1^2$, with $\ell$ the other positive eigenvalue, and $W$ is unchanged.
+
+By Fourier inversion, since $t^2\widetilde\chi(t)$ is integrable, the second derivative of the cost is
+\[
+ 12(b_i-b_j)^2 f_{V-qW}''(0)
+   =12(b_i-b_j)^2 q^{-3}\E f_W''(V/q),
+\]
+where a subscript on $f$ denotes a density. The convolution formula is justified because $f_V$ is bounded and continuous and $f_W$ is proportional to $x_+^{3/2}e^{-x/2}$ with integrable second derivative. We must therefore show
+\[
+ \E\left[e^{-T/2}T^{-1/2}(3-6T+T^2)\right]\ge0,\qquad T=V/q .
+\]
+Under exponential weighting a change of scale turns each coefficient $\ell/q$ into $\ell/(q+\ell)$. Write $T=SU$ in this representation, where $S$ is the sum of the two standardized chi-squared variables and $U$ averages their coefficients with weights given by their respective proportions. A change of variables in the two gamma densities shows that $S$ and $U$ are independent. If $S$ has $m_0$ degrees of freedom, tilting by $S^{-1/2}$ leaves $m_0-1$. Weighting by $U^{-1/2}$ decreases the mean of $U$ by the covariance inequality for oppositely monotone functions. Under these last two weights, $\E T=(m_0-1)v$ and $\E T^2\ge(m_0-1)(m_0+1)v^2$, where $v$ is the new mean of $U$. It therefore suffices that
+\[
+ 3-6(m_0-1)v+(m_0-1)(m_0+1)v^2\ge0
+\]
+up to a bound on the mean of $U$ before the last tilt.
+
+Put $z=(b_1+b_2)/2$. In the first case $m_0=10$ and
+\[
+ \E U\le\frac{\ell_1+\ell_2}{2q+\ell_1+\ell_2}\le\frac{z}{1+z}
+\]
+by concavity at fixed $q$, then by $q=1-2z+\ell_1+\ell_2$ and $\ell_1+\ell_2\le2z$. The latter follows from $q\le1$ since $B-uu^\top\ge-I$. Here we assume $z\le\sin^2(\pi/12)$. The polynomial is decreasing up to this bound. At the bound, multiplication by $(1+z)^2$ gives $3-48z+48z^2\ge0$.
+
+On an edge, $m_0=6$, $q=1-b_i+\ell$, $0<\ell\le b_i$. Hence
+\[
+ 6\E U\le \frac{5b_i}{1+b_i}+\frac{2z-b_i}{1+2z-2b_i}
+ \le\frac{10z}{1+2z}<0.6.
+\]
+The middle expression increases in $b_i$ since $5/(1+2z)^2>1/(1-2z)$ for $2z\le0.134$. In the circular case with $z\le0.1$ we even have
+$6\E U=5\ell/(1-z+2\ell)+z/(1+\ell)\le6z/(1+z)$ by monotonicity in $\ell$. The polynomial $3-30v+35v^2$ is positive up to $1/10$.
+
+Interpolating first at fixed $p_3$ and then along the two edges gives \eqref{ell}. For the circular cutoff one edge suffices. Endpoints and vanishing eigenvalues follow by continuity of the cost within the corresponding trace bound.
+\end{proof}
+
+\paragraph{Values and variation at zero.}
+For $0<z<1$, polar coordinates in the plane and, for the third axis, independence and integration of the exponential variable $R^2$ of mean two give
+\begin{equation}
+ \begin{aligned}
+ J(z)&=\frac2\pi\left(\sqrt{z(1-z)}-(1-2z)\arcsin\sqrt z\right),&
+ j(z,1)&=\frac{2z^{3/2}}{\sqrt{1+z}},\\
+ J'(z)&=\frac4\pi\arcsin\sqrt z,&
+ \partial_e j(z,0)&=\frac{2z^{3/2}}{\pi\sqrt{1-z}} .
+ \end{aligned}                                                      \label{jprix}
+\end{equation}
+For the last formula diagonalization gives
+\[
+ j(z,e)=\E(zZ^2+\ell N^2-qV^2)_+,\quad
+ q-\ell=1-z,\qquad q\ell=ze,
+\]
+with $Z,N,V$ independent standard normal variables. At zero $q'=\ell'=z/(1-z)$ and
+$\E (N^2-V^2)\ind_{\{zZ^2>(1-z)V^2\}}=2\sqrt{z(1-z)}/\pi$ in polar coordinates. The boundary has measure zero and the derivative is dominated by a constant times $N^2+V^2$.
+
+\section{Stability near a plane}\label{sec:near}
+
+We prove part (i) of Proposition~\ref{branches}. The difficulty is that the zeros of the projections on a circle can change order when the orthogonal component is fixed. We start with an estimate that holds even when this happens. It provides an event of sufficient measure on which the endpoints follow their nominal order.
+
+Suppose $F\le f$, $0<n^3d\le0.432$. We will obtain two incompatible bounds on $\Delta$. Put
+\[
+ m_0=nd\le0.012,\quad nm_0\le0.072,\quad
+ V_0=\frac{m_0}{1-m_0},\quad \tau=\frac{2s}t\ge0.988,\quad s<0.259.
+\]
+In the diagonalization of $j(b,e)$, decreasing $q$ to $1-b$ and increasing $\ell$ to $be/(1-b)$ gives an upper bound exact at zero. Its derivative in $e$ is at most
+\[
+ \frac b{1-b}\sqrt{\frac2\pi}\tan a\,
+ \E N^2\sqrt{Z^2+\frac e{1-b}N^2}
+ \le\frac2\pi\tan^3a\left(1+2\sqrt{\frac e{1-b}}\right)
+\]
+by bounding the density of $V$ by its value at zero and using $\E |N|^3=2\E|N|$. Integration followed by \eqref{defcut}, $e_i\le m_0$ and monotonicity of $\tan a/a$ gives
+\begin{equation}
+ \Delta\le \frac{\pi^2}4\left(\frac{\tan a}a\right)^3
+       \left(1+\frac43\sqrt{\frac{m_0}{1-b}}\right)d
+       \le 3.05d .                                             \label{dl}
+\end{equation}
+
+\subsection{Nominal gaps and collisions}
+
+By changing signs and permuting, order the $\theta_i$ in a right-open interval of length $\pi$. Extend by $\theta_{i+n}=\theta_i+\pi$, $v_{i+n}=-v_i$, $r_{i+n}=r_i$. Write
+\[
+ p_i=v_i/r_i,\quad \ell_i=\|p_i\|,\quad
+ \sigma_i=\|p_{i+1}-p_i\|,\quad h_i=\theta_{i+1}-\theta_i.
+\]
+Since $\sum_{i=1}^n\ell_i^2\le V_0$, we have
+\[
+ \ell_i\le0.111,\quad
+ \sigma_i^2\le2V_0,\quad \sigma_i/t\le0.298,\quad
+ \sum_{i=1}^{2n}\sigma_i^2\le8V_0 .
+\]
+Write $G=(R(\sin\phi,-\cos\phi),Y)$ with $R,\phi,Y$ independent, $\phi$ uniform on the circle and $Y$ standard Gaussian on $P^\perp$. Then
+\[
+ X_i/R=r_i(\sin(\phi-\theta_i)+q_i),\qquad q_i=p_i\cdot Y/R.
+\]
+For $|q_i|\le1/4$ retain the root $z_i=\theta_i-\arcsin q_i$. The other root is $z_{i+n}$. For two retained neighbors write $g_i=z_{i+1}-z_i$, which may be negative.
+
+For each retained root, $(s^2-X_i^2/R^2)_+$ dominates the parabola $(s^2-|\phi-z_i|^2)_+$ in circular distance. The two parabolas of a line are positive on disjoint sets since their centers are at least $\pi-2\arcsin(1/4)$ apart. We may thus bound the difference in \eqref{defcut} divided by $R^2$ from below by the sum, over the edges of the cycle of $2n$ indices, of the minima of neighboring parabolas, taking absent parabolas to be zero. Indeed, at any positive level the vertices present form a proper subset, with at most one fewer edge than vertex if nonempty. The number of active original constraints is at least the number of vertices present. Thus the number of edges at this level is at most the positive part of the number of active original constraints minus one. Integration over levels proves the lower bound even if the roots have changed order.
+
+For centers a distance $l\le2s$ apart the integral of the minimum over the circle is
+$2\int_{l/2}^{s}(s^2-y^2)\dd y=(2s-l)^2(4s+l)/12$. If $|g_i|\le Bt$ the contribution to the lower bound for $\Delta$, before averaging over $R,Y$, is therefore at least
+\begin{equation}
+ R^2\,\frac{n^2s}{6\pi}(2s-Bt)_+^2
+  =\frac{R^2}n\frac{\pi^2\tau}{12}(\tau-B)_+^2
+  \ge \frac{0.81 R^2}n(\tau-B)_+^2 .                           \label{collision}
+\end{equation}
+
+For each edge separately write $q_{i+1}-q_i=\sigma_i Z/R$ with $Z$ a standard normal linear form in $Y$, or independent if $\sigma_i=0$. Restrict to $R\ge1$, $0\le Z\le1$ and all $|q_j|\le1/4$. The expectation of $R^2$ times the indicator of this event is at least $0.55$. Indeed
+$\PP(0\le Z\le1)\ge5\ph(0)/6>0.332$, where $\ph$ is the standard normal density. For fixed $R\ge1$ the loss due to the $q_j$ is at most $2\ph(2.25R)/(2.25R)$. We used $\PP(Z>z)\le\ph(z)/z$, $1/(4\sqrt{V_0})>2.25$ and monotonicity of $\ph(c/\sqrt v)/(c\sqrt v)$ for $v\le c^2$. The last property allows one to sum the tail bound by multiplying its value at the largest allowed variance by the sum of variances divided by that maximum. Finally $\E R^2\ind_{\{R\ge1\}}=3e^{-1/2}$.
+
+This estimate uses a union bound and requires no independence between $Z$ and the $q_j$. On this event $0\le\arcsin q_{i+1}-\arcsin q_i\le0.31t$. If $h_i\le t/2$ then $|g_i|\le t/2$, contradicting \eqref{dl} by just one edge and \eqref{collision}, since $3.05m_0\le0.0366$. Hence $h_i>t/2$ and $|g_i|\le h_i$ on the event. Sum \eqref{collision} over both orientations, each with its own event. This gives
+\[
+ \sum_{i=1}^n(\tau-h_i/t)_+^2\le
+ \frac{3.05m_0}{2\cdot0.81\cdot0.55}\le3.43m_0 .
+\]
+Since the gaps sum to $\pi$, the total excess over $t$ equals the total shortfall. Consequently
+\begin{equation}
+ 0.785<h_i/t<1.567,\qquad
+ \sum_{i=1}^n(h_i/t-1)_+
+ \le\sqrt{3.43nm_0}+\frac{\pi^2}{24n}<0.567 .                 \label{espaces}
+\end{equation}
+Deviations from the grid $(i-1)t$ thus have oscillation at most $0.567t$. There is a translated grid $\theta_i^0=\theta_0+(i-1)t$ such that $|\theta_i-\theta_i^0|\le0.2835t$.
+
+\subsection{An event preserving the order}
+
+Let $\mathcal B$ be the event $R\ge1$, all $|q_i|\le1/4$ and all $g_i>0.12t$ on the $2n$ edges. For any standard normal linear form $Z$ in $Y$,
+\begin{equation}
+ \PP(\{R\ge1\}\setminus\mathcal B)<0.011,\qquad
+ \E Z^2\ind_{\mathcal B}>0.49 .                                 \label{bon}
+\end{equation}
+Indeed, when both $q$'s are controlled, $g_i\le0.12t$ requires
+\[
+ (p_{i+1}-p_i)\cdot Y\ge(0.785-0.12)t\sqrt{15/16}\,R
+ \ge 2.15\sqrt{2V_0}\,R .
+\]
+The probability cost of pair failures at fixed $R\ge1$ is therefore at most $4\ph(2.15R)/(2.15R)$ by the same variance summation, using $\sum_{i=1}^{2n}\sigma_i^2/(2V_0)\le4$ and one tail per oriented edge. Add the cost of the $q_j$ and use
+\[
+ \E\left[\frac{\ph(cR)}{cR}\ind_{\{R\ge1\}}\right]
+ \le\frac{e^{-1/2}\ph(c)}{c(1+c^2)}
+\]
+by bounding $1/R$ by one and integrating in $R^2$. For the second estimate, for any event $E$ and $x>0$,
+$\E Z^2\ind_E\le x^2\PP(E)+4\ph(x)/x$ by integrating $\PP(Z^2>u)\le2\ph(\sqrt u)/x$ over $u\ge x^2$. Use $x=2.3$ on the excluded event and subtract from $e^{-1/2}$, since $Z$ and $R$ are independent.
+
+\subsection{Displacement of endpoints at the exact threshold}
+
+On $\mathcal B$, for $0\le x\le3s/2$, the intervals defined by $|X_i|/R\le x$ have right and left widths about $z_i$ given by
+\[
+ w_i^\pm(x)=\arcsin(x/r_i\mp q_i)\pm\arcsin q_i .
+\]
+Their derivatives lie between $1$ and $L=1.32$, since they are
+$[r_i^2-(x\mp r_iq_i)^2]^{-1/2}$. Moreover
+\[
+ 0\le w_i^\pm(x)-x
+ \le \arcsin\left(\tfrac14+\frac{3t}{4\sqrt{0.988}}\right)
+      -\arcsin(1/4)-3t/4<0.12t .
+\]
+It suffices to integrate the largest possible derivative up to $3t/4$. The bound divided by $t$ is increasing by convexity, so we test at $\pi/6$.
+
+The right endpoints therefore preserve the order of the roots, as do the left endpoints. The two branches of any given label stay disjoint. Set
+\[
+ P_i(x)=w_i^+(x)+w_{i+1}^-(x)-g_i,\qquad T_i=P_i(s).
+\]
+The uncovered length is $\sum_i(-P_i(x))_+$. Adding the sum of the lengths minus $2\pi$ gives the angular integral of excess multiplicity, equal to $\sum_i(P_i(x))_+$. This remains true in the presence of triple overlaps. Indeed, for $N(x)=\#\{i:|X_i|\le Rx\}$ the difference in the brackets of \eqref{defcut}, divided by $R^2$, is
+\[
+  \int_0^s 2x(N(x)-1)_+\dd x+
+  \int_s^\infty 2x\ind_{\{N(x)=0\}}\dd x .
+\]
+Integrating in angle gives
+\begin{equation}
+ \Delta\ge \frac{n^2}{2\pi}\E\left[
+ R^2\ind_{\mathcal B}\sum_{i=1}^{2n}\left(
+   \int_0^s 2x(P_i(x))_+\dd x+
+   \int_s^{3s/2}2x(-P_i(x))_+\dd x\right)\right].                 \label{intcol}
+\end{equation}
+We have restricted the second integral to $3s/2$.
+
+The sum of the two integrals for index $i$ is at least $0.12tT_i^2$. For $T_i\ge0$, the bounds $P_i'\le2L$ and $T_i\le2Ls$ yield, by a triangle of slope $2L$, the lower bound
+$sT_i^2/(2L)-T_i^3/(12L^2)\ge sT_i^2/(3L)$. For $T_i<0$ write $u=s/t$, $v=-T_i/t$. Since $g_i+g_{i+n}=2h_i$,
+\[
+ 0.494\le u\le1/2,\qquad v\le 2\cdot1.567-0.12-0.988<2.03 .
+\]
+The integral of $2x(vt-2L(x-s))_+$ from $s$ to $3s/2$, divided by $t^3$, is at least $uv^2/(2L)$ for $v\le Lu$. Otherwise it equals $u^2(5v/4-2Lu/3)$, at least $0.494^2(5v/4-L/3)\ge0.12v^2$. The last difference is concave and positive at the endpoints of $[0.65,2.03]$.
+
+Write $D(y,q)=(\arcsin(y+q)-\arcsin(y-q))/2$. Subtracting the two orientations cancels the nominal gap and the terms in $\arcsin q_i$, giving
+\[
+ \frac{T_i-T_{i+n}}2=D(s/r_{i+1},q_{i+1})-D(s/r_i,q_i).
+\]
+For $0\le y\le0.261$, $|q|\le1/4$, we have $\partial_q D\ge1$ and
+$|\partial_y D|\le2y|q|/[1-(y+|q|)^2]^{3/2}\le0.21$ by taking a difference of squares. Now $s/r_i=s\sqrt{1+\ell_i^2}\le0.261$ varies by at most $0.111s\sigma_i$ between neighbors. The triangle inequality and \eqref{bon} give
+\[
+ \left\|R\,\frac{T_i-T_{i+n}}2\ind_{\mathcal B}\right\|_2
+ \ge (0.7-0.21\cdot0.111\cdot0.259\sqrt2)\sigma_i
+ \ge0.691\sigma_i .
+\]
+Using $T_i^2+T_{i+n}^2\ge(T_i-T_{i+n})^2/2$ in \eqref{intcol} gives
+$\Delta\ge0.12\cdot0.691^2 n\sum_{i=1}^n\sigma_i^2$.
+
+\paragraph{Projection onto the low frequencies.}
+The mixed block of \eqref{prj} gives $\sum_i r_i^2 e^{\ii\theta_i}p_i=0$. Thus
+\[
+ \left\|\moy{e^{\ii\theta_i^0}p_i}\right\|
+ \le(0.012+0.2835t)\moy{\ell_i^2}^{1/2}.
+\]
+For antiperiodic sequences $p_{i+n}=-p_i$, the difference energy quotient at odd frequency $k$ is $4\sin^2(kt/2)$ by diagonalization on exponentials. Outside the modes $\pm1$ its minimum is $4\sin^2(3t/2)$. Since $4n^2\sin^2(3t/2)\ge72$ by monotonicity of the cardinal sine up to $\pi/4$, Parseval gives
+\[
+ n\sum_{i=1}^n\sigma_i^2
+ \ge72[1-2(0.012+0.2835t)^2]\moy{\ell_i^2}\ge68d.
+\]
+It follows that $\Delta\ge3.89d$, contradicting \eqref{dl}. This proves (i). Rational checks for the constants in this section are made in the function \texttt{local}. \hfill$\square$
+
+\section{Translation and density within cells}\label{sec:trans}
+
+We prepare the lower bound on $A$ in Proposition~\ref{branches} (ii). The lines are assumed distinct in this section and the next. The translation identity holds without that assumption. Neither $F\le f$ nor stationarity \eqref{sta} enters the analysis of fibers.
+
+Translating all projections simultaneously gives an exact normalization. On a fiber where a fixed index attains the minimum, the sum of the remaining absolute values is affine. Orthogonal projection onto affine functions then isolates the positive term $H$ in \eqref{projaff}. We will bound it below by an explicit function of the conditional mean of $2U$.
+
+\subsection{A translation identity}
+
+For $g$ off the central hyperplanes put $\sigma_i=\sgn(u_i\cdot g)$ and
+\[
+ T(g)=\min_{\emptyset\ne J\subset\{1,\ldots,n\}}
+       \frac{\sum_{i\in J}|u_i\cdot g|}{\|\sum_{i\in J}\sigma_i u_i\|^2},
+\]
+omitting zero denominators. In particular $T\le m$.
+\begin{lemma}\label{lem:translation}
+For every list of unit vectors,
+\begin{equation}
+                         \E hT=1 .                                \label{bang}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $v_\epsilon=\sum_i\epsilon_i u_i$, $\epsilon_i=\pm1$, and $z>0$, maximize $\|y+zv_\epsilon\|^2$ over $\epsilon$. If $g=y+zv_\epsilon$, reversing the signs on $J$ shows that maximality is equivalent to the inequalities
+\[
+ g\cdot\sum_{i\in J}\epsilon_i u_i\ge z\left\|\sum_{i\in J}\epsilon_i u_i\right\|^2 .
+\]
+Singletons force $\epsilon_i=\sigma_i$. Thus two identical sums with different signs cannot be maximizers, and two distinct sums break ties off a hyperplane. Translating each region of maximality therefore fills $\{T\ge z\}$ with multiplicity one almost everywhere, with inverse $y=g-zv_\sigma$. With $\gamma$ the standard normal density in the full space,
+\[
+ I(z)=\int\min_\epsilon\gamma(y+zv_\epsilon)\dd y=\PP(T\ge z),
+ \qquad -I'(z)=\E h\ind_{\{T\ge z\}} .
+\]
+Almost everywhere uniqueness and domination by a sum of translated Gaussian bounds on compact parameter intervals justify differentiation. More explicitly the derivatives are bounded by $C(1+\|y\|)\exp(-(\|y\|-C)_+^2/2)$ on each such interval. Integrating from zero to infinity gives \eqref{bang} since $I(0)=1$ and $T\le m$. Positivity justifies integration in $z$ on the right.
+\end{proof}
+
+\paragraph{The fiber of the minimum.}
+Condition on the minimizing index $i$ and $Y_i=G-X_i u_i$. For $x=X_i$, the cell condition is $|x|\le|u_j\cdot Y_i+\rho_j x|$ for each $j\ne i$, where $\rho_j=u_j\cdot u_i$. The sign of this last projection is $\epsilon_j=\sgn(u_j\cdot Y_i)$ throughout the interval. Since $|\rho_j|<1$, the law of $x$ is standard normal restricted to $[-B,D]$ with
+\[
+ D=\min_{j\ne i}\frac{|u_j\cdot Y_i|}{1-\epsilon_j\rho_j},\qquad
+ B=\min_{j\ne i}\frac{|u_j\cdot Y_i|}{1+\epsilon_j\rho_j}.
+\]
+The endpoints have finite, strictly positive absolute values almost surely. The function $L=h-m$ is affine in $x$. For $x>0$, reversing the signs of $i$ and an index attaining $B$ gives $T\le(x+B)/2$, since the denominator is $2(1+\epsilon_j\rho_j)$ and the numerator is $(1+\epsilon_j\rho_j)(x+B)$. For $x<0$ the same calculation uses $D$. Also reversing $i$ alone, we get
+\[
+ T\le U=\frac{|x|+\min(|x|,B,D)}2\le m=|x|.
+\]
+A bar now denotes expectation on the fiber. Put
+\[
+ z=2\bar U,\quad V=\overline{(x-\bar x)^2},\quad C=\overline{(x-\bar x)U},\quad
+ W=z+\frac{2C}V(x-\bar x),\quad H=3\overline{x^2}-z^2-4C^2/V .
+\]
+Thus $W$ is the orthogonal projection of $2U$ onto affine functions. For every $\mu>0$,
+\begin{equation}
+ \begin{aligned}
+ 3F+\mu^2(n^2A-2+F)-4\mu(1-F)
+ &=\E[H+(\mu L-W)^2]+2\mu^2\E[h(m-T)]\\
+ &\quad+4\mu\E[L(U-T)+m(m-T)] .
+ \end{aligned}                                                     \label{projaff}
+\end{equation}
+Indeed the first expectation equals $3F+\mu^2\E L^2-4\mu\E LU$, and \eqref{bang} gives the remaining terms. Both terms involving $T$ are nonnegative.
+
+\subsection{A scalar bound for the affine projection}
+
+\begin{lemma}\label{lem:aff}
+For a standard normal restricted to $[-B,D]$ with $B,D>0$, and $m,U,z,V,C,W,H$ as defined above,
+\begin{equation}
+ H\ge\gref(z):=\frac{z^4}{30(1-c z^2)},\quad c=\frac{25}{168},
+ \qquad \overline{(W-z)^2}\le6\,\overline{m(m-U)} .               \label{fib}
+\end{equation}
+\end{lemma}
+We prove the lemma in the remainder of this section. The first step eliminates the covariance with the affine part. The second compares the moments of $U$ with those of a truncated half-normal variable.
+
+\paragraph{Mixture of layers.}
+Reflect if necessary so that $D\ge B$. Write
+$\phi(t)=e^{-t^2/2}$, $P_0(t)=\int_0^t\phi(x)\dd x$, $u=(B+D)/2$,
+$Z=(P_0(B)+P_0(D))/2$. For $g(t)=t+(t-B)_+$,
+take a half-length $J$ with law $-t\dd[\phi(g(t))]/Z$ on $0<t<u$ and atom $u\phi(D)/Z$ at $u$. Conditional on $J$, take $x$ uniform on $[E-J,E+J]$, $E=(J-B)_+$. Integrating the uniform densities recovers the density $\phi(x)/(2Z)$ on the fiber since the intervals are nested. On each layer $U$ is uniform on $[0,J]$. If $J>B$, each point of $(0,B)$ has two preimages with absolute slope one. On $(B,J)$ the single inverse branch has slope two. In this paragraph $\E_0$ denotes expectation over $J$. With $Q=\E_0 E^2$, $w=\E_0 E$ and $e=\E_0(B-J)_+$, we have
+\[
+ \begin{aligned}
+ z&=\E_0 J,\quad \overline{x^2}=\E_0 J^2/3+Q,\quad V=\overline{x^2}-w^2,\\
+ 2C&=\E_0[JE-E^2+E^3/(3J)]+\Cov_0(J,E)
+       \le (B+e)w+\tfrac43Q-w^2 .
+ \end{aligned}
+\]
+Indeed, the average of $2xU$ over a layer minus $JE$ is $(J^3-(J-E)^3)/(3J)$, and $\Cov_0(J,E)=Q-w^2+ew\ge0$. Also, the average of $m(m-U)$ over the layer is
+\[
+ \frac1{4J}\int_{J-E}^{J+E} x(x-J+E)\dd x
+     =\frac{E^2}2+\frac{E^3}{6J}.
+\]
+We will prove $4C^2\le3VQ$. This will prove the second inequality in \eqref{fib} and give
+\begin{equation}
+ H\ge\Var_0 J=3\overline{U^2}-z^2.                               \label{varJ}
+\end{equation}
+
+\paragraph{Bounding the covariance.}
+The case $B=D$ is immediate. For $D>B$ put
+\[
+ p_0=\int_0^B x^2\phi(x)\dd x,\quad p_2=\int_0^B x^4\phi(x)\dd x,\quad
+ c_0=\int_0^B x^2(B-x)\phi(x)\dd x .
+\]
+Then $e=c_0/Z$, $\tau=\PP_0(J>B)=1-p_0/Z$,
+$3V=p_2/Z+\tau B^2+2Bw+4Q-3w^2$.
+Write $t_0=w^2/Q\le\tau$, $s_0=4/3-t_0$, $y=B/(B+e)\ge1/2$,
+$R_0(s,y)=(s-y)_+^2/[s(3-s)]$. Squaring the bound on $2C$, dividing by $Q$, and subtracting $2Bw+4Q-3w^2$ gives
+\[
+ (B+e)^2t_0+2(B+e)\sqrt{Qt_0}(s_0-y)-s_0(3-s_0)Q
+ \le (B+e)^2t_0(1+R_0(s_0,y)).
+\]
+Here we have bounded a parabola in $\sqrt Q$ on the positive half-line. The last expression increases with $t_0$, since for $1/3\le s\le4/3$ we have
+$0\le\partial_sR_0\le2(s-y)_+/[s(3-s)]\le3/4$. Replacing $t_0$ by $\tau$, it therefore suffices to show
+\begin{equation}
+ p_2\ge\tau\left(2Bc_0+c_0^2/Z+
+            Z(B+c_0/Z)^2 R_0(4/3-\tau,y)\right).                 \label{covb}
+\end{equation}
+For $B\le1$, $p_0/Z\le p_0/P_0(B)\le B^2/3$ by monotonicity of $\phi$. Thus $y\ge3/4$, $\tau\ge2/3$ and $R_0=0$. Since $c_0\le Bp_0$, the right side is at most $2Bc_0$.
+The sign of $p_2-2Bc_0$ is that of
+$\int_0^1 x^2(x^2+2x-2)e^{-B^2x^2/2}\dd x$. At $B=1$, truncating the exponential after degree three in $x^2$ gives $215/66528$ with error at most $2/(384\cdot11)$. For $B<1$ the multiplicative change increases with $x$ and the polynomial changes sign once from negative to positive.
+
+For $B\ge4$, $Z\tau\le\int_B^\infty x^2\phi(x)\dd x\le(B+1/B)\phi(B)$. Since $R_0\le1$, $e\le B$, the right side is at most $8B^2(B+1/B)\phi(B)$, decreasing and less than $544/2500$ by $\exp(8)>2500$. The left side is at least $32\exp(-2)/5>4/5$.
+
+For $1\le B\le4$ we describe the rational check \texttt{fibre}. Use the 96 intervals $[l,r]$ of width $1/32$. The functions $p_0,p_2,c_0$ increase and are given respectively by
+\[
+ P_0(B)-B\phi(B),\qquad 3p_0-B^3\phi(B),\qquad BP_0(B)-2+2\phi(B).
+\]
+Take $Z_-=P_0(l)$, $Z_+=(P_0(r)+251/200)/2$, so $Z_-\le Z\le Z_+$. On the left take $p_2(l)$. On the right replace the prefactor $\tau$ by $1-p_0(l)/Z_+$, $B$ by $r$, $c_0$ by $c_0(r)$, $Z$ in the numerator by $Z_+$ and in the denominator by $Z_-$. For $R_0$ take
+\[
+ s=\tfrac13+\min(1,p_0(r)/Z_-),\qquad y=\frac{l}{l+c_0(r)/Z_-}.
+\]
+The function increases in $s$ and decreases in $y$. Enclose $\phi$ by its Taylor sums of indices 51 and 50 in $x^2$ and $P_0$ by their integrals. On each interval the lower bound on the left exceeds $201/200$ times the upper bound on the right. This proves \eqref{covb}.
+
+\paragraph{Reduction to a symmetric fiber.}
+The density of $U$ is $\phi(g(x))/Z$ on $[0,u]$. Its ratio to $\phi$ is nonincreasing. Thus $z<\sqrt{8/\pi}$ by comparison with the half-normal distribution. There is a unique $l>0$ such that the law proportional to $\phi$ on $[0,l]$ has mean $z/2$, by continuous strict increase of that mean. The density of $U$ minus this density has successive weak signs $+,-,+$. The ratio decreases weakly up to $l$, then the second density vanishes. Equal masses and means force the two sign changes unless the laws are identical. Integrating the difference against the monic quadratic with roots at the sign changes compares second moments. By \eqref{varJ},
+\[
+ H\ge D_0(l)=3(1-lp)-z^2,\qquad
+ p=\phi(l)/P_0(l),\qquad z=2(1-\phi(l))/P_0(l).
+\]
+We have $D_0\ge0$ by the symmetric layers.
+
+\paragraph{A differential inequality.}
+Write $q=z^2/12\le 2/(3\pi)<2/9$ and $v=z/l$. Direct calculation gives
+\[
+ z'=p(2l-z),\quad D_0'=p[(l-z)(3l-z)-D_0],\qquad lp=1-4q-D_0/3 .
+\]
+We apply the same argument twice. Put $d_0=1-q-\beta q^2-\eta q^3$, $w=1-d_0$, $B_0=1-\sigma q$. The two choices of $(\ell,\beta,\eta,\sigma)$ are $(0,0,0,0)$ and then $(8/5,8/5,18/5,25/14)$. On $[0,2/9]$, $d_0,B_0>0$ and
+\[
+\begin{aligned}
+ d_0^2&\ge(1-4q-\ell q^2)(1+w)(d_0-2q\partial_qd_0),\\
+ w(2+w)B_0^2&\ge \tfrac25 qd_0[d_0 B_0+(1+w)(4-2\sigma q)],\\
+ 10 B_0^2&\ge4q(4-2\sigma q).
+\end{aligned}
+\]
+To check each sign substitute $q=(2/9)y/(1+y)$ in the difference and multiply by $(1+y)$ to the power of the degree. All coefficients are nonnegative, as verified in \texttt{fibre}.
+
+Assume $lp\le1-4q-\ell q^2$. When $v\ge d_0$,
+\[
+ l(v-d_0)'=lp(2-v)(1-2q\partial_q d_0/v)-v
+ \le (1-4q-\ell q^2)(2-d_0)(1-2q\partial_q d_0/d_0)-d_0\le0 .
+\]
+Since $v-d_0$ tends to zero at the origin, $v\le d_0$. Set $K(z)=z^4/(30B_0)$ and $r=l/z-1\ge w/d_0$. The other two signs give
+\[
+ r(2+3r)\ge\frac{2q}{5B_0}\left(1+(1+2r)\frac{4-2\sigma q}{B_0}\right)
+\]
+first at $w/d_0$ and then by monotonicity of the difference. Indeed, the derivative of the difference in $r$ is at least $2+6r-4q(4-2\sigma q)/(5B_0^2)\ge0$ by the third sign. Equivalently,
+$(l-z)(3l-z)\ge K+(2l-z)K'$. Hence $[P_0(l)(D_0-K)]'\ge0$ and $D_0\ge K$ by the limit at zero. The first choice is allowed by $D_0\ge0$ and gives $D_0\ge z^4/30$. This permits the second since $z^4/90=8q^2/5$. The latter gives \eqref{fib} since $(25/14)q=25z^2/168$. \hfill$\square$
+
+\section{A lower bound from the density at a minimum}\label{sec:low}
+
+Assume $F\le f$. We will use a test proportional to $R^3$. The radius $R$ is generally not measurable with respect to the conditioning data of the fiber. We estimate the resulting variance explicitly.
+
+\subsection{A radial test that may vary along the fiber}
+
+Keep the notation of \eqref{projaff}. For a square-integrable function $\beta$,
+$(\mu L-W)^2\ge\beta(\mu L-W)-\beta^2/4$. The cost of replacing $W$ by $z$ in this expression is a covariance on the fiber. By \eqref{fib} and $T\le U$, we can use the last term of \eqref{projaff} to compensate for part of it. Indeed, writing $\Var_c$ for conditional variance,
+\[
+ 4\mu\,\overline{m(m-U)}-\overline{\beta(W-z)}
+ \ge\tfrac{2\mu}3\Var_c(W)-\sqrt{\Var_c(W)\Var_c(\beta)}
+ \ge-\frac3{8\mu}\Var_c(\beta).
+\]
+Consequently the left side of \eqref{projaff} is at least
+\begin{equation}
+ \E[\mu\beta L+\gref(z)-\beta z-\beta^2/4]-\frac3{8\mu}\E\Var_c(\beta).
+                                                                    \label{dual}
+\end{equation}
+
+For $\eta\ge0$, $\beta=2\eta^3/15$,
+\[
+ \gref(z)-\beta z\ge-\eta^4/10+c\eta^6/30-c^2\eta^8/60 .
+\]
+To see this for $\eta>0$, multiply by $30/\eta^4$ and put $x=z/\eta$, $u=c\eta^2$. The function $x^4/(1-ux^2)-4x$ on $x\ge0$, $ux^2<1$, is strictly convex. Denote its minimum value by $v(u)$. At the point attaining it, with $y=ux^2$, we have
+\[
+ x^3(1-y/2)=(1-y)^2,\qquad v'(u)=\frac{x^6}{(1-y)^2}
+                         =\frac{(1-y)^2}{(1-y/2)^2}.
+\]
+Indeed the unique interior minimizer depends differentiably on $u$. Since $1-y\le(1-y/2)^2$, we have $x^2\le1-y/2$, so
+$1-v'(u)=y(1-3y/4)/(1-y/2)^2\le y/(1-y/2)\le u$.
+Integrate from $v(0)=-3$. The case $\eta=0$ is immediate.
+
+Choose $\eta=\alpha R$, $\alpha>0$. The moments of orders $4,6,8$ of $R$ are $8,48,384$. Thus \eqref{dual} is at least
+\begin{equation}
+ \frac{2\mu\alpha^3}{15}\E LR^3-\frac45\alpha^4+
+ v_6\alpha^6-v_8\alpha^8-\frac{\alpha^6}{150\mu}\E\Var_c(R^3),
+ \quad v_6=48(c/30-1/225),\quad v_8=384c^2/60 .                  \label{testR}
+\end{equation}
+
+\subsection{The linear term and its reference value}
+
+We now assume \eqref{sta}. In particular $\E m^2R^2\le4F\le4f$.
+Indeed taking the trace against $P$ in \eqref{sta} gives $2F+2\sum_i m_i r_i^2$ for this mixed moment. We aim to show
+\begin{equation}
+ \E LR^3\ge\frac8a\left[\cos a-(0.412+5b/3)d\right].           \label{LR}
+\end{equation}
+First, $\E |X_i|R^3$ is concave in $e_i$. Up to positive constants, $|X_i|$ and $R^3$ are the respective integrals of
+$1-\exp(-uX_i^2)$ against $u^{-3/2}\dd u$ and
+$\exp(-vR^2)-1+vR^2$ against $v^{-5/2}\dd v$ on the positive half-line by scaling. The integrands are nonnegative. In the expectation of the product, $\E[R^2\exp(-uX_i^2)]$ is affine in $e_i$ by conditioning. The only nonaffine term is the negative of
+\[
+ \E e^{-u X_i^2-vR^2}=
+ \left[(1+2v)\big((1+2u)(1+2v)-4uv(1-e_i)\big)\right]^{-1/2},
+\]
+which is convex before the sign change. Integrate the concavity inequality and use the endpoint values $16/\pi$ and $3$, by polar coordinates and independence respectively. We obtain $\E hR^3\ge(8/a)(1-0.412d)$.
+
+To subtract the minimum, use
+\[
+ sR m\le m^2+\sum_i |X_i|(sR-|X_i|)_+ .
+\]
+If $m<sR$ the minimizing index alone proves the inequality. It is exact for the regular grid where only one index lies below the cutoff almost surely. Multiply by $R^2$ and take expectations. The term in $m^2R^2$ does not exceed its reference value $4f$. To compare the others it suffices to study the density of $X_i/R$ under the weight $R^4/8$.
+
+\paragraph{Density estimate.}
+For $\epsilon=e_i$, this density multiplied by $\pi$ satisfies, for $|x|\le s$,
+\begin{equation}
+             g_\epsilon(x)\le(1-x^2)^{-1/2}+10\epsilon.            \label{gg}
+\end{equation}
+Under this weight $R\sim\chi_6$, and $X_i/R$ has the law of
+$\sigma\sin\theta+\sqrt\epsilon\,T_0$ with $\sigma=\sqrt{1-\epsilon}$, $\theta$ uniform and $T_0$ independent, the ratio of a standard normal to an independent $\chi_6$ variable. Radial integration gives the density $15(1+t^2)^{-7/2}/16$ of $T_0$, with $\E T_0^2=1/4$. For $\epsilon=0$ there is equality. For $\epsilon\ge0.39$, $g_\epsilon\le15\pi/(16\sqrt\epsilon)<4.73$ suffices.
+
+Suppose $0<\epsilon<0.39$, $0\le x\le s$. With $V=x-\sqrt\epsilon\, T_0$,
+$g_\epsilon(x)=\E[\ind_{\{|V|<\sigma\}}(\sigma^2-V^2)^{-1/2}]$.
+On $|V|\le q\sigma$, $q=0.72$, expand the function to first order around $x$. The integrated linear term is nonpositive because the interval for $T_0$ extends further on the positive side. Bounding the change in value at the center and then the second derivative gives an upper bound on this part of
+\[
+ \frac1{\sqrt{1-x^2}}+\epsilon\left[
+ \frac1{2(0.61-0.259^2)^{3/2}}+
+ \frac{1+2q^2}{8\cdot0.78^3(1-q^2)^{5/2}}\right]
+ \le\frac1{\sqrt{1-x^2}}+4.60\epsilon .
+\]
+On the remainder, $|V-x|\ge p=0.78q-0.259$. The integral there is at most
+\[
+ 2\arccos q\,\frac{15}{16}\frac{\epsilon^3}{(\epsilon+p^2)^{7/2}}
+ \le1.54\,\frac{15}{16}
+       \frac{(4/3)^2}{(7/3)^{7/2}p^3}\epsilon
+ \le4.78\epsilon .
+\]
+After division by $\epsilon$ the maximum occurs at $4p^2/3$, and $2\arccos q<1.54$ by the cosine series. This proves \eqref{gg}.
+
+At the reference configuration $\E mR^3=8(1-\cos a)/a$ by integrating the sine. The additional cost in this mean is thus at most
+\[
+ \frac{8}{s}\,\frac{20nd}{\pi}\int_0^s x(s-x)\dd x=\frac{80nb}{3\pi}d .
+\]
+This proves \eqref{LR}.
+
+\subsection{Conditional variance of the radius}
+
+With $Y=m^2-bR^2+\sum_i(bR^2-X_i^2)_+$ we have
+\[
+ Y\ge(m^2-bR^2)_+,\qquad
+ \E Y\le n(j(b,1)-J(b))d\le2bd .
+\]
+Indeed use \eqref{defcut} and convexity for a circular cutoff, then \eqref{jprix}, $2ns\le\pi$ and $f/b\le0.69$ by $f\le2a^2/3$ and $s\ge a(1-a^2/6)$. Thus
+\[
+ \E m^4\le M_4:=\min(3f,\ 4bf+2(n+2)bd).
+\]
+The first bound follows from $m^2\le G^\top M G$ and \eqref{sta} applied to $M$, which has trace one and operator norm at most one. The second follows from $m^4\le b m^2R^2+\|G\|^2Y$ and $\E\|G\|^2Y=(n+2)\E Y$ by homogeneity of degree two.
+
+For each $i$, choose a first axis $w_i$ in $P$ along $Pu_i$ if nonzero, arbitrarily otherwise. Let $J_i$ be the Gaussian coordinate on the second axis. For $e_i>0$,
+\[
+ w_i\cdot G=r_i X_i+\sqrt{e_i}\,N_i,\qquad
+ N_i=\xi_i\cdot G,\qquad \sqrt{e_i}\,\xi_i=e_iw_i-r_i v_i .
+\]
+The vector $\xi_i$ is a unit vector orthogonal to $u_i$. If $e_i=0$ omit the term in $N_i$. For every $j$ the term $i=j$ of $\sum_i e_i(\xi_i\cdot u_j)^2$ is zero, and the square root of the sum is at most
+\[
+ \sqrt{\sum_{i\ne j}e_i^2}+\sqrt{e_j(nd-e_j)}
+ \le nd-e_j+\sqrt{e_j(nd-e_j)}\le \frac{1+\sqrt2}{2}\,nd
+\]
+by the triangle inequality and elementary maximization of the last variable expression.
+The square is also bounded directly by $nd$. If $I$ is the minimizing index, \eqref{sta} gives
+\[
+ \E m^2 e_I N_I^2\le\sum_i e_i\E m^2N_i^2
+             \le M_2:=nd f\min(3,1+3nd).
+\]
+In detail, the contribution from the scalar term $F\mathrm{Id}$ in \eqref{sta} is $nd F$. The other one is at most $2F\min(nd,((1+\sqrt2)nd/2)^2)$. There is no independence assumption after selection.
+
+The radius $R_0=(J_I^2+e_I N_I^2)^{1/2}$ is known on the fiber. Since $R,R_0\le\|G\|$ and $|R^2-R_0^2|\le m^2+2m\sqrt{e_I}|N_I|$, we have
+\begin{equation}
+ \E\Var_c R^3\le\E(R^3-R_0^3)^2
+ \le V_*:=\tfrac94(n+4)(\sqrt{M_4}+2\sqrt{M_2})^2.                \label{VR}
+\end{equation}
+For the second inequality bound the difference of the $3/2$ powers by $3\|G\|/2$ times the difference of the squares. The expectation of a homogeneous term of degree four weighted by $\|G\|^2$ equals $n+4$ times its expectation. Then apply the triangle inequality in $L^2$.
+
+\subsection{Lower bound on the second moment of the support function}
+
+The variable $h/n$ is the support function at $G$ of the sum of the segments $[-u_i,u_i]$ divided by $n$. Its second moment is $A$. Put
+\[
+ x=a^2,\quad \mu=x(1+3x/5),\quad p=\mu\cos a/a,\quad
+ u=\mu(0.412+5b/3)/a,
+\]
+\[
+ \alpha=p-ud>0,\quad \mathcal P(y)=4y^4/15+v_6y^6-v_8y^8 .
+\]
+Positivity follows from $d\le1$, $\cos a\ge\cos(\pi/12)$ and $b\le0.067$. The left side of \eqref{projaff} increases with $F$ at fixed $\mu$. Replace $F$ by $f$ and combine \eqref{testR}, \eqref{LR} and \eqref{VR}. This gives
+\begin{equation}
+ n^2 A\ge 2-f+
+ \frac{4\mu(1-f)-3f+\mathcal P(\alpha)-\alpha^6 V_*/(150\mu)}{\mu^2}.
+                                                                    \label{minA}
+\end{equation}
+To make the verification explicit, write
+\[
+ \mathcal R=\mu^2(2-f)\cot^2a-4\mu(1-f)+3f-\mathcal P(p).
+\]
+For $0<l\le d\le r\le1$, \eqref{minA} gives
+\begin{equation}
+ \begin{split}
+ \frac{A_*-A}d\ \le\
+ &\frac{(\mathcal R)_+}{n^2\mu^2 l}
+ +\frac{u(16p^3/15+6v_6p^5)}{n^2\mu^2}\\
+ &+\frac{9(n+4)(p-ul)^6}{600 n^2\mu^3}
+             \left(\sqrt{\widetilde M_4}+2\sqrt{\widetilde M_2}\right)^2 ,
+ \end{split}                                                     \label{env}
+\end{equation}
+where $\widetilde M_4=\min(3f/l,4bf/l+2(n+2)b)$ and $\widetilde M_2=n f\min(3,1+3nr)$. Indeed $\mathcal P'(y)\le16p^3/15+6v_6p^5$ on $[0,p]$ and the two quantities with tildes dominate $M_j/d$.
+
+For $6\le n\le39$, on the eight intervals with consecutive endpoints
+\[
+ 0.432/n^3,\quad 0.005,\quad0.01,\quad0.02,\quad
+ 0.04,\quad0.06,\quad0.10,\quad0.15,\quad1 ,
+\]
+the right side of \eqref{env} is strictly below the entry of \eqref{kappas} corresponding to the interior of the interval. These are the $34\cdot8$ rational tests in \texttt{Dfini}. The computation encloses $\mu,p,u,b,f$ separately by the alternating sine and cosine series. For the first fraction it first forms $(2-f)/b-(2-f)-(4\mu(1-f)-3f+\mathcal P(p))/\mu^2$, bounding positive terms from above and subtracted terms from below.
+
+For $n\ge40$ we give a uniform estimate. For $0<x\le0.069$,
+\begin{equation}
+                  \mathcal R\le x^3(1/225+0.19x).                \label{RR}
+\end{equation}
+Taylor series give $2x/3-2x^2/15\le f\le2x/3-2x^2/15+4x^3/315$ and
+$x(1-x/3+2x^2/45-x^3/315)\le b\le x(1-x/3+2x^2/45)$.
+Multiplication gives
+\[
+ \begin{split}
+ \cot^2a&\le1/x-2/3+x/15+x^2/90,\\
+ (2-f)\cot^2a&\le 2/x-2+32x/45-0.11x^2,\\
+ x(1+x/5-0.51x^2)&\le p^2\le x(1+x/5)\le\mu .
+ \end{split}
+\]
+Use $p^4\ge x^2(1+2x/5-1.02x^2)$, $p^6\ge x^3$, $p^8\le1.06x^4$ and the upper bound on $f$ in $-4\mu(1-f)+3f$. The terms of degrees one and two cancel, giving \eqref{RR}. The polynomial signs are checked in \texttt{queue} as for \eqref{fib}, with $0.069$ in place of $2/9$.
+
+Put $q=2.468>\pi^2/4$, $X=q/n^2$. For $l=0.432/n^3$, $r=1$, the three fractions of \eqref{env} are bounded above respectively by
+\[
+ \begin{split}
+ &\frac{q}{0.432n}(1/225+0.19X),\\
+ &\frac{(0.412+5X/3)\sqrt{1+X/5}}{n^2}
+                   (16/15+6v_6 X(1+X/5)),\\
+ &\frac{0.015(1+4/n)}{n^2}
+       \left[\sqrt{\frac{8q^2}{3\cdot0.432}+2q(1+2/n)}
+                    +2\sqrt{2q}\right]^2.
+ \end{split}
+\]
+Use $p^2\le\mu$, $p/a\le\sqrt{1+X/5}$, $b\le X$ and $f\le2X/3$. These expressions decrease in $n$. Their sum is less than $0.0023$ from 40 onwards, proving Proposition~\ref{branches} (ii) since $\kappa=0.010$ in this range. \hfill$\square$
+
+\section{Angular distribution and the upper bound}\label{sec:high}
+
+It remains to prove Proposition~\ref{branches} (iii). We use only $F\le f$, the principal plane, $n\ge6$ and, for the final comparison, $n^3d\ge0.432$. Repetitions are allowed. In particular we will no longer use \eqref{sta}.
+
+Computing $A$ by pairs gives a Fourier series with positive coefficients. We will need an upper bound exact on the grid that keeps only frequencies strictly below $n$. An estimate for the number of strips covering a point will then allow us to control these frequencies. Put
+\[
+ \zeta_k=\moy{r_i e^{2\ii k\theta_i}},\qquad S_k=\frac{\sin(kt)}{kt}\quad(k\ge1).
+\]
+By \eqref{prj} and $r-r^2\le(1-r^2)/2$, $|\zeta_1|\le\delta+d/2$.
+
+\subsection{A polynomial exact on the grid}
+
+Write
+\[
+ B_0(x)=\sqrt{1-x^2}+x\arcsin x,\qquad
+ g(x)=B_0(x)-1-x^2/2,\qquad
+ H(\theta)=B_0(\cos\theta).
+\]
+Integrating the product of two absolute values in polar coordinates in the plane of the two directions gives
+$\E |X_i X_j|=(2/\pi)B_0(u_i\cdot u_j)$. Indeed, if their angle is $\theta\in[0,\pi]$, splitting the product of cosines according to sign at its two zeros gives
+$H(\theta)=\sin\theta+(\pi/2-\theta)\cos\theta$. Integrating this expression against cosines gives
+\[
+ H(\theta)=4/\pi+\sum_{k\ge1} c_k\cos(2k\theta),\qquad
+ c_k=\frac8{\pi(4k^2-1)^2}.
+\]
+The series and its first derivative converge absolutely and uniformly. The average over the grid $jt$, $0\le j<n$, equals $\pi A_*/2=4/\pi+\sum_{m\ge1}c_{mn}$ by the reference calculation.
+
+To avoid a loss independent of $d$ for small $n$, we will use
+\begin{equation}
+ H(\theta)\le p_0+\sum_{k=1}^{n-1}p_k\cos(2k\theta),\qquad
+ p_0=\pi A_*/2,\quad p_k=\sum_{m\in\mathbb Z}(1+m)c_{|k+mn|}.
+                                                                    \label{herm}
+\end{equation}
+Interpolate $x\mapsto B_0(\sqrt{(1+x)/2})$ at the distinct values of $\cos(2jt)$, matching value and derivative except at $1$ and possibly $-1$, where we use only the value. There are $n$ conditions. The nodal product is nonpositive on $[-1,1]$ since interior nodes are double. The derivative of order $n$ is positive by the even power series of $B_0$, obtained from $B_0'(x)=\arcsin x$. The Hermite error formula, obtained by applying Rolle's theorem $n$ times to the error corrected by a multiple of the nodal product, therefore yields a majorant. To handle the singularity at one, first insert a factor $0<r<1$ in front of the square root and then pass to the limit in the interpolation data.
+
+After substituting $x=\cos(2\theta)$, values and angular derivatives agree on the grid, even at the endpoints since the angular derivatives vanish there. At frequency $k$ modulo $n$, $1\le k<n$, the discrete transform gives
+\[
+ p_k+p_{n-k}=\sum_m c_{|k+mn|},\qquad
+ kp_k+(k-n)p_{n-k}=\sum_m (k+mn)c_{|k+mn|}.
+\]
+Solving yields \eqref{herm}, including $k=n/2$ for even $n$. Pairing $m\ge0$ with $-m-2$ gives the weighted sum $(m+1)(c_{k+mn}-c_{(m+2)n-k})>0$, and the weight at $m=-1$ vanishes. Thus $p_k>0$ and $p_1\ge c_1-c_{2n-1}>1/4$. The coefficients can be computed directly as
+\begin{equation}
+ p_k=\frac1{n^2}\sum_{j=0}^{n-1}
+ \left[2(n-k)H(jt)\cos(2kjt)-H'(jt)\sin(2kjt)\right].             \label{grille}
+\end{equation}
+
+\paragraph{A convexity deficit.}
+For $0\le r\le1$, $h_0=1-r$, $|c|\le1$, $|z|\le h_0$ and $x=rc+z$,
+\begin{equation}
+ r g(c)+h_0g(1)-g(x)\ge0.058h_0-0.06xz .                    \label{courbe}
+\end{equation}
+Applying the tangent to $g$ at $x$ to the point $c$ and using evenness, it suffices to check
+\[
+ g(1)+xg'(x)-g(x)-|g'(x)-0.06x|\ge0.058,\qquad 0\le x\le1 .
+\]
+When adding $g'(x)-0.06x$, the positive series of $g$ gives the lower bound
+$g(1)+x^3/6+x^4/8-0.06x$. Its tangent at $0.3$ suffices on $[0,0.4]$, after which the bound increases. For the opposite sign up to $0.4$, use $g'(x)\le x^3/[6(1-x^2)^{3/2}]\le0.06x$ by integrating $g''$. Beyond that write $u=1-x$,
+\[
+ g(1)+(x-1)g'(x)-g(x)=\int_x^1 (1-y)\left((1-y^2)^{-1/2}-1\right)\dd y
+ \ge \tfrac{\sqrt2}3u^{3/2}-u^2/2 .
+\]
+Up to $u=0.1$ this is at least $0.31u^{3/2}$ and
+$0.31u^{3/2}-0.06u>-0.002$ by differentiation. For $0.1\le u\le0.6$, $\sqrt{2u}/3-u/2\ge0.06$ by concavity and evaluation at the endpoints.
+
+In \eqref{courbe} take $r=r_ir_j$, $c=\cos(\theta_i-\theta_j)$, $z=v_i\cdot v_j$, $x=u_i\cdot u_j$. We have $|z|\le\sqrt{e_ie_j}\le1-r$. Average over pairs. The mean of $xz$ is the trace of the square of the block of $M$ on $P^\perp$ by \eqref{prj}, hence at most $d^2$. The mean of $h_0$ is $1-\moy{r_i}^2\ge d$. Finally
+\[
+ \moy{x^2}_{i,j}=\tr M^2\le\tfrac12-d+\tfrac32d^2+\delta^2/2 .
+\]
+Subtracting $1+\cos^2(\theta)/2$ in \eqref{herm}, the coefficient of $\moy{h_0}$ in the upper bound on $\moy{g(x)}$ is $g(1)-0.058-(p_0-5/4)<0$. We deduce
+\begin{equation}
+ \frac\pi2(A_*-A)
+ \ge0.5104d-0.81d^2-\frac{\delta^2}4
+     -(p_1-1/4)(\delta+d/2)^2-\sum_{k=2}^{n-1}p_k|\zeta_k|^2.     \label{ea}
+\end{equation}
+The exact coefficient of $d$ before rounding is $0.808-\pi/2+p_0$.
+Indeed, $\moy{r_i r_j\cos(2k(\theta_i-\theta_j))}_{i,j}=|\zeta_k|^2$ evaluates each nonconstant term of the upper bound. The same formula holds with the $c_k$ and the infinite sum, since the constant term $4/\pi$ of the series is at most $\pi A_*/2$ and still gives a coefficient greater than $0.5104$.
+
+\subsection{Covering multiplicity on the circle}
+
+Under the probability measure $\nu$ of density $R^2/2$ relative to the law of $G$, put $x_i=X_i/R$ and $N_z=\#\{i:x_i^2\le z\}$. For $0<w<1$ and $h_0=bw$,
+\begin{equation}
+ h_0\E_\nu|N_b-1|
+ \le\frac n2\moy{j(b+h_0,e_i)+j(b-h_0,e_i)-j(b,e_i)-J(b)} .
+                                                                    \label{N}
+\end{equation}
+Indeed,
+\[
+ Y_0=\sum_i(b-x_i^2)_+-\max_i(b-x_i^2)
+ =\int_0^b (N_z-1)_+\dd z+\int_b^\infty(1-N_z)_+\dd z .
+\]
+On $[b-h_0,b]$ bound $(N_b-1)_+$ by $(N_z-1)_++N_b-N_z$, and on $[b,b+h_0]$ bound $(1-N_b)_+$ by $(1-N_z)_++N_z-N_b$. We obtain
+\[
+ h_0|N_b-1|\le Y_0+
+   \sum_i[(b+h_0-x_i^2)_++(b-h_0-x_i^2)_+-2(b-x_i^2)_+] .
+\]
+But $\E_\nu Y_0=\Delta/(2n^2)\le n(\moy{j(b,e_i)}-J(b))/2$ by \eqref{defcut}.
+
+For $0<d\le0.08$ this implies
+\begin{equation}
+ \E_\nu|N_b-1|\le C_d\sqrt d,\qquad
+ C_d=\begin{cases}
+ 1.64& d\le0.01,\\
+ 1.68&0.01<d\le0.05,\\
+ 1.72&0.05<d\le0.08 .
+ \end{cases}                                                       \label{cd}
+\end{equation}
+Take $w=\frac32\sqrt d\le0.425$, so $b(1+w)<0.1$. Put
+$T=(1+w)^{3/2}+(1-w)^{3/2}$, $H=(T-2)/w^2$, $K=8/(3\pi)$. Both $T,H$ increase with $w$ by the binomial series, whose even terms are positive. For $z\in[0,0.1]$, \eqref{jprix} and the chord of $2/\sqrt{1+z}$ give
+\[
+ J(z)\ge Kz^{3/2},\qquad j(z,1)-J(z)\le(2-K-0.9z)z^{3/2}.
+\]
+Moreover $J''(z)=2/(\pi\sqrt{z(1-z)})\le(Kz^{3/2})''[1+0.55b(1+w)]$ between $b-h_0$ and $b+h_0$, by the chord of $(1-z)^{-1/2}$ up to $0.1$. Integrating this bound with the triangular weight for the central difference gives
+\[
+ J(b+h_0)+J(b-h_0)-2J(b)\le K b^{3/2} w^2 H[1+0.55b(1+w)].
+\]
+In \eqref{N} use chords in $e$ for the first two terms and the tangent at zero for the third. Since $(1+w)^{5/2}+(1-w)^{5/2}\ge2$, we obtain
+\[
+ \frac{\E_\nu|N_b-1|}{\sqrt d}
+ \le\frac{n\sqrt b}{2}\left[
+ \frac32 K H(1+0.55b(1+w))+
+ \frac23\big((2-K)T-1.8b-2/\pi\big)\right].
+\]
+Since $H<0.76$, the net coefficient of $b$ in brackets is negative. Dropping these terms, using $n\sqrt b\le\pi/2$ and evaluating at $w=0.15$, $0.336$, $0.425$ gives \eqref{cd}. The numerical inequalities in this section are checked in \texttt{angular\_constants}.
+
+\section{Response of one strip at a given frequency}\label{sec:harm}
+
+To derive a bound on angles from \eqref{cd}, we need to estimate the change in the Fourier coefficient of a strip as its normal moves out of the plane. The following estimate is linear in the squared distance. Its dependence on frequency is useful up to the vicinity of the first zero of the cardinal sine.
+
+\begin{lemma}\label{lem:harm}
+Place a zero of the planar projection of the normal at angle zero. With $X=\sqrt{1-e}\,R\sin\theta+\sqrt e\,G_3$, $G_3$ standard normal independent of $R,\theta$ and $\theta$ uniform, put
+\[
+ Q_k(e)=n\E_\nu[\cos(2k\theta)\ind_{\{|X|\le sR\}}],\qquad
+ \xi_n=\begin{cases}1/4&6\le n<10,\\7/10&n\ge10.\end{cases}
+\]
+Then, for $2\le k<n$,
+\begin{equation}
+ Q_k(0)=S_k,\qquad
+ |Q_k(e)-\sqrt{1-e}\,S_k|\le(k^2-\xi_n)e .                        \label{harm}
+\end{equation}
+In particular, for $0<d\le0.08$,
+\begin{equation}
+ |\zeta_k|\le\min\left(1,\frac{C_d\sqrt d+(k^2-\xi_n)d}{S_k}\right).
+                                                                    \label{zet}
+\end{equation}
+\end{lemma}
+
+Indeed $\E_\nu[(N_b-1)e^{2\ii k\phi}]=\moy{e^{2\ii k\theta_i}Q_k(e_i)}$ in the coordinates of Section~\ref{sec:near}, by symmetry of the sine component. Use \eqref{cd} and \eqref{harm}. The exact value at $e=0$ avoids a constant term that would be too large near the plane. We prove \eqref{harm} in the rest of this section.
+
+\subsection{Expansion in the width}
+
+Integration over the two arcs gives $Q_k(0)=S_k$. Under $\nu$, $R$ has law $\chi_4$. By radial integration, $G_3/R$ has density $3(1+t^2)^{-5/2}/4$ and remains independent of $\theta$. For $y=1-e<1$,
+\[
+ Q_k(e)=a^{-1}\int_0^s g_k(y,x)\dd x,\qquad
+ g_k(y,x)=\frac{3\pi}4\E_\theta
+  \frac{(1-y)^2\cos(2k\theta)}{(1-y+(x-\sqrt y\sin\theta)^2)^{5/2}} .
+\]
+Write $(A)_j=\prod_{l=0}^{j-1}(A+l)$ and
+$\Phi(A,B;C;y)=\sum_{j\ge0}(A)_j(B)_j y^j/[(C)_j j!]$ for $C>0$, $|y|<1$.
+We will use the series
+\begin{equation}
+ \begin{split}
+ g_k(y,x)&=\frac{3\pi}4 y^k\sum_{m\ge0}(-x^2)^m
+       \frac{(5/2)_{k+m}(1/2)_{k+m}}{(2k)!(1/2)_m m!} F_m(y),\\
+ F_m(y)&=\Phi(k+m+1/2,k-m-3/2;2k+1;y).
+ \end{split}                                                      \label{hyp}
+\end{equation}
+For $|x|+\sqrt y<\sqrt{1-y}$, expand the power $-5/2$.
+Odd powers of $\sin\theta$ vanish upon integration, and
+\[
+ \E_\theta[\cos(2k\theta)\sin^{2l}\theta]
+ =(-1)^k\frac{(2l)!}{4^l(l-k)!(l+k)!}\quad(l\ge k)
+\]
+by the binomial formula, with zero average for $l<k$. Taking the coefficient of $x^{2m}$, then summing in $l=k+j$ and using $(2j)!=4^j j!(1/2)_j$, gives \eqref{hyp} with
+\[
+ (1-y)^{-k-m-1/2}\Phi(k+m+1/2,k+m+5/2;2k+1;-y/(1-y))
+\]
+in place of $F_m(y)$. To verify the equality, the series for $\Phi$ satisfies
+\begin{equation}
+ y(1-y)F''+[C-(A+B+1)y]F'-ABF=0                                \label{ode}
+\end{equation}
+by the coefficient recurrence. Substitution of
+$(1-y)^{-A}\Phi(A,C-B;C;-y/(1-y))$ gives the same equation and the same value one at zero. The analytic solution there is unique by the same recurrence. Equality of the coefficients in $x$ therefore extends to $0<y<1$ by real analyticity in $y$ of each derivative at $x=0$.
+
+\paragraph{Convergence up to the planar strip.}
+Here $A=k+m+1/2$, $B=k-m-3/2$, $C=2k+1$, so $A+B=C-2$. For $m\ge k-1$, $\Lambda=-AB>0$ and \eqref{ode} gives
+\[
+ \left(F_m^2+\frac{y(1-y)}{\Lambda}(F_m')^2\right)'
+ =\frac{1-2C+(2C-4)y}{\Lambda}(F_m')^2\le0 .
+\]
+Thus $|F_m|\le1$. For $m\ge k$, the derivative is $(AB/C)\Phi(A+1,B+1;C+1;y)$ and the same calculation with shifted parameters gives $|F_m'|\le\Lambda/C$, since the numerator becomes $1-2(C+1)+2Cy\le-1$.
+
+For $m\le k-2$, $A,B>0$. If $T$ has beta distribution with parameters $B,C-B$, binomial expansion and integration of powers give $F_m(y)=\E(1-yT)^{-A}$. If $m=k-1$, interchange $A,B$ to get $F_m(y)=\E\sqrt{1-yT}$ with parameters $A,C-A$. In both cases $C-A-B=2$ gives $0<F_m(1)<\infty$ and $F_m'(1)/F_m(1)=AB$ by integration. Indeed differentiation gives the ratio of beta integrals with parameters $(B+1,C-A-B-1)$ and $(B,C-A-B)$ times $A$, or the same with the roles interchanged.
+
+Thus all $F_m$ have limits at one. For fixed $k$, the coefficient of $(-x^2)^m$ apart from $F_m$ grows at most polynomially in $m$ by the ratio $1+O_k(1/m)$ of successive absolute values. This gives absolute uniform convergence on $|x|\le s_0<1$, $0\le y\le1$. Identity \eqref{hyp} thus extends to $|x|<1$ by real analyticity in $x$ for $y<1$. At $y=1$, pass to the limit in the integral from zero to any width $s_0<1$ by continuity of the weighted probability. Differentiating in that width gives
+\[
+ g_k(1,x)=\frac{\cos(2k\arcsin x)}{\sqrt{1-x^2}}
+   =\sum_{m\ge0}a_m x^{2m},\quad
+ a_m=\frac{(k+1/2)_m(1/2-k)_m}{(1/2)_m m!}.
+\]
+The coefficients follow from $(1-x^2)g''-3xg'+(4k^2-1)g=0$.
+
+\subsection{Alternation and summation of the tail}
+
+For $0\le m\le k-1$, put $b_m(y)=y^k F_m(y)/F_m(1)$. If $m\le k-2$, the series have positive coefficients, so
+\[
+ 0\le b_m(y)\le1,\quad
+ 1-b_m(y)\le b_m'(1)(1-y)=[k^2-(m+1)^2+1/4]e .
+\]
+Also $b_m\le b_{m+1}$ if $m<k-2$. Passing to $m+1$ preserves $A+B$ and decreases each product $(A+j)(B+j)$. The ratio of new to old coefficients is thus decreasing in $j$. After normalization at one, use the nonnegative covariance of this ratio with $y^j$.
+
+For $m=k-1$ we have $b_m\ge y^k\ge b_{m-1}$ by the two beta representations. Also $b_m\le1$ because $-y F_m'/F_m$ increases to $-AB=k-1/4<k$ by the square root formula, so $b_m$ increases.
+In $Q_k(0)-Q_k(e)$ the terms through index $k-1$ are thus
+\[
+ \frac{s}{a}\sum_{m=0}^{k-1}\frac{a_m s^{2m}}{2m+1}(1-b_m(y)).
+\]
+They alternate starting with a positive sign. The ratio of absolute coefficients before $1-b_m$ equals
+$[k^2-(m+1/2)^2]s^2/[(m+1)(m+3/2)]$. The first ratio is at most $\pi^2/6$ and subsequent ones at most $\pi^2/20<1$. By alternation and monotonicity in $m$, the sum lies between
+$-(\pi^2/6-1)(k^2-3/4)e$ and $(k^2-3/4)e$. The lower bound can be replaced by zero whenever $k\le3n/4$, in particular for $k=2,3,4$, since $(3/4)^2\pi^2/6<1$.
+
+For $m\ge k$ the bounds from \eqref{ode} give
+\[
+ |F_m(1)-y^kF_m(y)|\le e L_{m,k},\qquad
+ L_{m,k}=k+\Lambda/C=\frac{m^2+2m+k^2+2k+3/4}{2k+1}.
+\]
+After integration of \eqref{hyp}, the tail of the difference has absolute value at most $e\sum_{m\ge k} D_{m,k}$, where
+\[
+ D_{m,k}=\frac{3\pi}4
+     \frac{(5/2)_{k+m}(1/2)_{k+m}}{(2k)!(3/2)_m m!}
+          b^m L_{m,k}.
+\]
+The ratio of successive terms in $m$ is
+\[
+ b\frac{(k+m+5/2)(k+m+1/2)}{(m+3/2)(m+1)}
+   \left(1+\frac{2m+3}{m^2+2m+k^2+2k+3/4}\right)\le5.7 b
+\]
+since the two fractions are at most $4$ and $28/67$ respectively for $m\ge k\ge2$.
+At fixed $b$, $D_{k+1,k+1}/D_{k,k}\le8b$ since the ratio of the $L$'s is at most two and
+\[
+ (2k+5/2)(2k+3/2)\le(2k+2)^2,\quad
+ (2k+7/2)(2k+1/2)\le(2k+3)(2k+1).
+\]
+It thus suffices to use $D_{2,2}/(1-5.7 b)$. This expression is less than $0.46$ for $b\le0.067$ and less than $0.045$ for $b\le0.0245$, the latter case including $n\ge10$.
+
+Finally $0\le(1-\sqrt{1-e})S_k\le e$. For $\sqrt{1-e}\,S_k-Q_k(e)$, add the appropriate tail to the coefficient $k^2-3/4$. For the other direction it suffices to take $1.46$ up to $k=4$, then $(\pi^2/6-1)(k^2-3/4)+1.46<k^2-7/10$ for $k\ge5$. This proves \eqref{harm}. The tail constants are verified in \texttt{angular\_constants}. \hfill$\square$
+
+\section{Comparing the two bounds}\label{sec:compare}
+
+We finish the proof for six or more variables. Assume $n^3d\ge0.432$ and $F\le f$. The idea is to deform the cutoff along the two principal directions to bound the difference $\delta$ between their masses. Trace constraints alone will exclude large values of $d$. For the remaining values the regularity of the projections established in the last two sections becomes decisive.
+
+\subsection{The ellipse and the trace constraints}
+
+Assume $A\ge A_*-\kappa d$ for the value in \eqref{kappas}. The chord
+$B_0(x)\le 1+(\pi/2-1)x^2$, by the positive series in $x^2$, together with $\pi A_*/2\ge4/\pi$ gives
+\begin{equation}
+ \lambda_1\ge\tr M^2\ge T(d):=
+ \frac{4/\bar\pi-1-\bar\pi\kappa d/2}{\bar\pi/2-1},                 \label{trace}
+\end{equation}
+where $\bar\pi$ is the rational upper bound on $\pi$ specified below. Substituting $\bar\pi$ decreases the positive numerator and increases the denominator.
+
+Take $B$ with eigenvalues $b(1+\omega),b(1-\omega)$ on the axes of $\lambda_1,\lambda_2$, zero elsewhere, with $0<\omega<1$. Denote the axis costs by $J_+,J_-,U$, the last for an axis in the kernel. The cutoff lower bound on $F$, the inequality $F\le f$, then \eqref{ell} and \eqref{defcut} give
+\begin{equation}
+ J(b)\le\frac{1-d+\delta}2 J_+ +\frac{1-d-\delta}2 J_-+dU .       \label{axe}
+\end{equation}
+For $X=b(1\pm\omega)$, $Y=b(1\mp\omega)$, integration of the form $YG_2^2-(1-X)G_1^2$ on its positive region gives the first identity below,
+\[
+ J_\pm=\frac2\pi\left[\sqrt{Y(1-X)}-(1-2b)\arctan\sqrt{\frac{Y}{1-X}}\right],
+ \qquad
+ U=2b^{3/2}\E_\theta\frac{(1+\omega\cos(2\theta))^{3/2}}
+      {\sqrt{1+b(1+\omega\cos(2\theta))}},
+\]
+the second following by independence and radial integration as in \eqref{jprix}.
+
+Let $\widehat J_\pm,\widehat U$ be \emph{upper bounds} on these costs and $\underline J$ a lower bound on $J(b)$, possibly after the same positive normalization of all four costs. Write $H=(\widehat J_-+\widehat J_+)/2$, $L=(\widehat J_--\widehat J_+)/2$. If $L>0$, then
+\begin{equation}
+          \delta\le z(d)=\frac{H-\underline J+d(\widehat U-H)}L .   \label{ellz}
+\end{equation}
+The signs of the three weights in \eqref{axe} justify these substitutions before taking the difference in the denominator.
+
+\subsection{A finite check for sizes six through thirty-nine}
+
+Here are the details of the certificate \texttt{Efini}. All parameters are specified to allow reproduction from the formulas in the text. For each size we cover the intervals with successive endpoints
+\[
+ 0.432/n^3,\quad 0.005,\quad0.01,\quad0.05,\quad
+ 0.08,\quad0.14,\quad0.23,\quad0.50,\quad1.
+\]
+On $[l,r]$ choose $\omega=\min(0.93,\gamma(lr)^{1/4})$, $\gamma=1.94$ if $n<10$, $1.86$ otherwise, rounding successive roots and the product upwards. The only requirement on this choice for the validity of the test is $0<\omega<1$. The chosen value is held fixed throughout the segment.
+
+\paragraph{Normalized costs.}
+Divide costs by $8b^{3/2}/(3\pi)$. For $J_-,J_+,J(b)$ use $w=\omega,-\omega,0$ respectively. The normalized cost equals
+\[
+ \frac{(1+w)^{3/2}}{\sqrt{1-b(1-w)}}\,\Phi_0(v),\qquad
+ v=\frac{b(1+w)}{1-b(1-w)},\qquad
+ \Phi_0(v)=\sum_{j\ge0}\frac{3(j+1)(-v)^j}{(2j+1)(2j+3)} .
+\]
+This follows by expanding the arctangent or using
+$\Phi_0(v)=\tfrac32\int_0^1(1-u^2)(1+vu^2)^{-2}\dd u$. The function decreases and $0<v<0.16$. Use the alternating sums through indices 12 and 13 as upper and lower bounds respectively. For an upper bound use the lower endpoint of $v$ in the series and the upper endpoint of $b$ in the prefactor. Reverse these choices for a lower bound.
+
+With $b_-\le b\le b_+$ the normalized cost on the orthogonal complement is at most
+\begin{equation}
+ \frac{3\pi}4\left[
+ 1+\frac3{16}\omega^2+
+ \left(\frac{8\sqrt2}{3\pi}-1-\frac3{16}\right)\omega^4
+ -\frac{b_-}2(1-3b_+/2)(1+0.92\omega^2)\right].               \label{hors}
+\end{equation}
+Indeed for $0\le y\le2b_+$,
+$(1+y)^{-1/2}\le1-y/2+3y^2/8\le1-y(1-3b_+/2)/2$.
+For the average of $(1+\omega\cos(2\theta))^{3/2}$ the even terms from the fourth onwards are positive and their sum is bounded by $\omega^4$ times their sum at one. For the power $5/2$ these terms are negative and the chord in $\omega^2$ bounds the mean from below. The values at one are $8\sqrt2/(3\pi)$ and $64\sqrt2/(15\pi)>1.92$ by integration of powers of the absolute cosine. Passage to the endpoints follows by convergence of the series or monotonicity of the sum of terms with common sign.
+
+\paragraph{Three successive tests.}
+We check $L>0$ and $\widehat U\ge H\ge\underline J$ for the above choices. It suffices that one of the following tests succeeds.
+\begin{enumerate}
+\item Check at both endpoints of $[l,r]$ that
+\[
+ \tfrac12-d+\tfrac32d^2+z(d)^2/2<T(d).
+\]
+By convexity this contradicts \eqref{trace} throughout the interval.
+\item Set $y=\min(1-l,\max_{d=l,r}(1-d+z(d))/2)$. Then $T(r)\le\lambda_1\le y$. If this interval is empty we have a contradiction. Otherwise check at its two endpoints $X$ that
+\[
+                X^2+(1-X)(1-X-l)<T(r).
+\]
+This suffices by convexity and $\tr M^2\le\lambda_1^2+(1-\lambda_1)\lambda_2$.
+\item If $r\le0.08$, the sum in \eqref{ea} divided by $d$ is at most, by \eqref{zet},
+\[
+ D=\sum_{k=2}^{n-1}\widehat p_k
+        \min\left(\frac1l,\frac{(C_r+(k^2-\xi_n)\sqrt r)^2}{\underline S_k^2}\right),
+\]
+with bounds $\widehat p_k\ge p_k$ and $0<\underline S_k\le S_k$. Check at both endpoints that
+\[
+ 0.81d+
+   \frac{z(d)^2/4+(\widehat p_1-1/4)(z(d)+d/2)^2}{d}
+        +D+\bar\pi\kappa/2<0.5104 .
+\]
+Replacing $\delta$ by $z(d)$ is allowed by $\widehat p_1>1/4$ and $\delta\ge0$. The square of an affine function divided by $d>0$ is convex. The inequality thus contradicts \eqref{ea} throughout the segment.
+\end{enumerate}
+If none of the tests is conclusive, split at the geometric mean rounded down and process both parts. The certificate checks that every split is interior and the depth does not exceed 30. The three tests terminate $137$, $136$ and $293$ intervals respectively, without exception. All values of $d$ in each segment are covered simultaneously.
+
+\paragraph{Arithmetic.}
+The accompanying file uses only fractions and integers. Run it with \texttt{python -B check.py} and assertions enabled. The two bounds on $\pi$ are
+$3.141592653589793238462643383279$ and this number plus $10^{-30}$.
+They are verified by the alternating series in $\pi=16\arctan(1/5)-4\arctan(1/239)$, an identity from the tangent addition formula. Coarser checks use $3.14159265<\pi<3.14159266$. Auxiliary rounding is outwards with step $10^{-22}$ or $2^{-44}$. For the square root of a rational $a/b$ at step $1/U$, take $\lfloor\sqrt{\lfloor U^2a/b\rfloor}\rfloor/U$ as lower bound and add one step for the upper bound, or use integer search.
+
+For functions of $a$ and $2a$, use the alternating cardinal sine and cosine sums through indices 11 and 12, with the appropriate angle bounds by monotonicity. For \eqref{grille} and the $S_k$, first reduce arguments to $[0,\pi]$ with a sign change as needed. Use the angle formed with the lower bound on $\pi$ and Taylor sums through index 18, then round down. The truncation error is at most $\bar\pi^{38}/38!<10^{-24}$, and the total error for each sine or cosine is less than $2\cdot10^{-22}$. In \eqref{grille} the errors on $H(jt)$ and $H'(jt)=-(\pi/2-jt)\sin(jt)$ are thus less than $10^{-20}$. The $n$ terms, with factors at most $2n$ before division by $n^2$, and the division by $kt\ge\pi/39$ in $S_k$ allow a margin of $10^{-16}$ added to the $p_k$ and subtracted from the $S_k$. The remaining checks of constants, including \texttt{local}, \texttt{densite} and \texttt{angular\_constants}, use only these operations and the alternating bounds on the exponential at negative arguments.
+
+\subsection{All sizes from forty onwards}
+
+The next check is independent of the preceding subdivisions. Take $\kappa=0.010$. For $\omega\in(0,1)$, set
+\[
+ T_\omega=(1+\omega)^{3/2}+(1-\omega)^{3/2},\qquad
+ R_\omega=(1+\omega)^{3/2}-(1-\omega)^{3/2}.
+\]
+The derivative of the cost in $Y=b(1+x)$, for $X=2b-Y$, is $4\sqrt{Y(1-2b+Y)}/[\pi(1-2b+2Y)]$. Thus
+\[
+ J_--J(b)=\frac{4b^{3/2}}{\pi}\int_0^\omega
+       \sqrt{1+x}\,m_b(x)\dd x,\qquad
+ m_b(x)=\frac{\sqrt{1-b+bx}}{1+2bx}
+\]
+and $J(b)-J_+$ is the same integral from $-\omega$ to zero. The function $m_b$ decreases. In the difference of the integrals, bound it above on the right and below on the left by $m_b(0)\le1$. In the sum bound it below by $m_b(1)=1/(1+2b)$. For $K=8/(3\pi)$ we obtain
+\[
+ \frac{J_-+J_+}2-J(b)\le K b^{3/2}(T_\omega-2)/2,\qquad
+ \frac{J_--J_+}2\ge K b^{3/2} R_\omega/(2+4b).
+\]
+Use $J(b)\ge K b^{3/2}$, $U\le2 b^{3/2}(1+0.201\omega^2)$ by \eqref{hors} and $1+2b<1.0031$ in \eqref{axe}. This gives
+\[
+ \delta\le \frac{1.0031}{R_\omega}
+ [(1-d)(T_\omega-2)+2d(2.3562(1+0.201\omega^2)-1)] .
+\]
+In particular we have the following three upper bounds.
+\[
+ \begin{array}{c|c}
+  \omega &\text{upper bound for }\delta\\ \hline
+  0.55&0.143+1.706d\\
+  0.70&0.187+1.367d\\
+  1.8\sqrt d,\quad d\le0.06&0.98\sqrt d
+ \end{array}
+\]
+The first two follow by substitution. For the last, $\omega<0.441$ and
+$T_\omega-2\le0.761\omega^2$, $R_\omega\ge2.97\omega$ by evaluating the ratios with denominators $\omega^2$ and $\omega$ at $0.441$, respectively increasing and decreasing by the binomial series. After division by $\sqrt d$, the resulting estimate is affine in $d$.
+
+\paragraph{Excluding cases by the trace.}
+We may replace $T(d)$ in \eqref{trace} by $T_0(d)=0.4786-0.028d$. Since $\lambda_1\le1-d$, this excludes $d\ge0.55$. On $[0.06,0.18]$ the first trace test with $0.143+1.706d$ succeeds at both endpoints. On $[0.18,0.55]$ take $X=T_0(d)$ and then $X=(1-d+0.187+1.367d)/2$. At both endpoints,
+\[
+ X^2+(1-X)(1-X-d)+(0.55-0.18)^2/32<T_0(d).
+\]
+The extra term allows interpolation, since for $X=X_0+cd$ the quadratic coefficient is $2c^2+c\ge-1/8$. Convexity in $X$ thus excludes this range as well.
+
+\paragraph{Fourier sum and blocks of five.}
+There remains $d\le0.06$. Write $D=\sum_{k\ge2} c_k|\zeta_k|^2$. The infinite version of \eqref{ea} gives
+\begin{equation}
+ \frac\pi2\frac{A_*-A}d\ge0.5104-0.81d-
+ \frac{0.98^2}4-0.033(0.98+\sqrt d/2)^2-D/d.                \label{finalea}
+\end{equation}
+For $2\le k\le19$ put $s_k=1-(k\pi/40)^2/6\le S_k$, $B_k=k^2-0.7$, $C=1.72$. By \eqref{zet}, for $d\in[l,r]$,
+\[
+ \frac{|\zeta_k|^2}d\le M_k(l,r)=
+ \min\left(\frac1l,\frac{(C+B_k\sqrt r)^2}{s_k^2},
+     \frac{(C+\sqrt{C^2+4B_k s_k})^2}{4s_k^2}\right).
+\]
+Omit $1/l$ if $l=0$. The last number comes from intersecting the decreasing function $1/d$ and the increasing function $(C+B_k\sqrt d)^2/s_k^2$.
+Summing the eighteen terms gives the middle column below.
+\[
+ \begin{array}{c|cc}
+ [l,r]&\text{upper bound for }\sum_{k=2}^{19} c_k M_k(l,r)&
+                  \text{upper bound for }D/d\\ \hline
+ {[0,0.001]}&0.0588&0.206\\
+ {[0.001,0.01]}&0.0984&0.107\\
+ {[0.01,0.06]}&0.1493&0.151
+ \end{array}
+\]
+For the last two rows, $c_k\le0.16/k^4$ from $k=20$ onwards bounds the tail of $D$ by $0.16/(3\cdot19^3)$.
+
+For the first row put $m_1=\lceil 3n/4\rceil\ge30$. If $20\le k<m_1$, $S_k\ge2\sqrt2/(3\pi)>0.30$. By the same intersection calculation, replacing $B_k$ by $k^2$ and $s_k$ by $0.30$,
+\[
+ \frac{|\zeta_k|^2}d\le k^2
+ \left(\frac{C/20+\sqrt{(C/20)^2+4\cdot0.30}}{2\cdot0.30}\right)^2
+ \le3.91 k^2 .
+\]
+The contribution to $D/d$ is less than $0.16\cdot3.91/19$.
+
+For $k\ge m_1$ we no longer need the response of individual strips. For $1\le j\le4$, $|\zeta_j|\le0.071$ by the first mode and the bounds $M_j$ in the first row. In the space of square integrable functions for the measure with masses $r_i/n$ at $\theta_i$, the five functions $e^{2\ii j\theta}$, $0\le j\le4$, have a Gram matrix with diagonal at most one and off-diagonal entries of absolute value at most $0.071$. Its norm is at most $1+4\cdot0.071$ by the sum of absolute values in a row. Apply the adjoint of the synthesis operator of these five functions to $e^{2\ii(k+4)\theta}$, of norm at most one. This gives
+$\sum_{j=0}^4|\zeta_{k+j}|^2\le1+4\cdot0.071$.
+Summing these blocks and comparing with the integral gives
+\[
+ \frac1d\sum_{k\ge m_1} c_k|\zeta_k|^2
+ \le\frac{0.16(1+4\cdot0.071)}{d m_1^3}
+             \left(\frac1{m_1}+\frac1{15}\right)<0.113
+\]
+since $d m_1^3\ge0.432(3/4)^3$. This proves the last column. In all three rows substituting $d=r$ and the upper bound on $D/d$ in the right side of \eqref{finalea} gives strictly more than $0.010\pi/2$. All these roundings are also checked in \texttt{grand}. This proves Proposition~\ref{branches} (iii). At a minimum, (ii) and (iii) are incompatible. By (i) we must have $d=0$. The gap formula in Section~\ref{sec:setup} then forces the regular grid. \hfill$\square$
+
+\section{Small systems and strict inequality}\label{sec:small}
+
+Notation in this section is independent of that in Sections~\ref{sec:cut} through~\ref{sec:compare}. For positive thresholds $t_i$, write
+\[
+ \mathcal L(t)=\E\left(1-\frac2\pi\sum_i
+      \arcsin\min(1,t_i/R_2)\right)_+,\qquad R_2\sim\chi_2.
+\]
+At equal thresholds this is the survival probability on the grid, by integration over the circle.
+
+\begin{proposition}\label{lowrank}
+If the normals have rank at most four, or if $n\le5$, the survival probability at these thresholds is at least $\mathcal L(t)$. For any fixed system of distinct lines of rank greater than two, the common-threshold comparison is strict at all sufficiently small positive thresholds.
+\end{proposition}
+
+We first prove the inequality in rank at most four. The function $W$ below replaces survival on the three-dimensional sphere by a quantity to which a chamber count applies.
+
+\subsection{Counting in dimension four}
+
+Let $u_i$ be unit vectors in $\R^4$ and let $U$ be uniform on $\mathbb S^3$. For $0<s_i<1$, put $c_i=\sqrt{1-s_i^2}$, $\alpha_i=\arcsin s_i$,
+$E=\sum_i s_i\partial_{s_i}$ and
+\[
+ S(s)=\PP(|U\cdot u_i|>s_i\ \forall i),\qquad W=S-\tfrac12 ES.
+\]
+For generic directions we prove $W\ge(1-(2/\pi)\sum_i\alpha_i)_+$. We may initially assume that the lines are distinct and every triple is linearly independent. The probability inequality will pass to the limit.
+
+\paragraph{Variation of the faces.}
+Let $F_i$ be the probability of the remaining absolute value constraints at $s_i u_i+c_i\xi$ with $\xi$ uniform on the unit sphere of $u_i^\perp$. A coordinate of $U$ has density $(2/\pi)\sqrt{1-z^2}$. By symmetry of the two faces, $\partial_i S=-(4/\pi)c_i F_i$, so $W\ge0$. There are two relative signs for each unordered pair. For oriented normals $a=u_i$ and $b=\pm u_j$, set
+\[
+ \rho=a\cdot b,\qquad z_{ij}=\frac{s_j-\rho s_i}{c_i\sqrt{1-\rho^2}} .
+\]
+On the face of $a$ the condition for $b$ reads $\xi\cdot(b-\rho a)/\sqrt{1-\rho^2}>z_{ij}$. The signed pair $e$ is active if $|z_{ij}|<1$, equivalently $|z_{ji}|<1$, meaning that the plane of the two equalities meets the sphere transversely. Let $F_e$ be the fraction of the circle of double equality satisfying the remaining absolute value constraints.
+
+A coordinate of $\xi$ is uniform on $[-1,1]$ and $c_i^2 Ez_{ij}=z_{ij}$. Moving each active endpoint gives
+$-c_i^2 EF_i=\tfrac12\sum_{e\ni i}z_{ij}F_e$ where the sum runs only over active pairs. Indeed, on a circle of double equality a third equality has measure zero by independence of triples. Conditioning on the coordinate normal to the circle gives the derivative with respect to each endpoint away from tangencies. The $F_i$ are locally Lipschitz since the losses are bounded by the sum of the measures of intervals swept out in uniform coordinates. Almost everywhere derivatives suffice. Using $E c_i=-s_i^2/c_i$ and $\partial_i E=E\partial_i+\partial_i$ gives
+\begin{equation}
+ \partial_{\alpha_i}W=-\frac2\pi D_i,\qquad
+ D_i=F_i+\frac12\sum_{e\ni i} z_{ij}F_e .                          \label{dw}
+\end{equation}
+
+\paragraph{A deterministic count.}
+Take a uniformly random linear two-plane $H$ and consider the solids
+\[
+ K_\sigma=\{x:\|x\|\le1,\ \ x\cdot\sigma_i u_i\ge s_i\ \forall i\}.
+\]
+Identify globally opposite sign patterns. Among chambers with nonempty interior, count those meeting $H$ and those whose positive distance to $H$ is unchanged upon retaining the ball and at most two linear constraints. For almost every $H$ there are at most $n$ such chambers.
+
+To see this, encode signs by bits $b_i$. Affine functions $c+\sum_i a_i b_i$ over $\mathbb F_2$ with $\sum_i a_i=0$ are invariant under global sign reversal and form a space of dimension $n$. Each sign pattern defines an evaluation functional on this space. Chambers meeting the plane give linearly independent evaluations. On a semicircle in $H$, the $n$ projective sectors of the central hyperplanes change one bit at a time. The $n-1$ successive differences of evaluations read off $n-1$ distinct coefficients, and one evaluation reads off the constant once all coefficients vanish. Hence every subfamily is independent.
+
+For a chamber of the second kind, choose a set $J$ of at most two constraints determining its distance. The reduced problem has a unique minimizer. Indeed, at a minimizer interior to the ball we would have $\Pi_{H^\perp}x$ in the span of the normals indexed by $J$, by varying in the orthogonal complement of this span. The span almost surely meets $H^\perp$ only at zero, excluding a positive minimum interior to the ball. Two distinct minimizers would give such a point at their midpoint by convexity. The indicator of the prescribed signs on $J$ up to global reversal is the constant one or a function $b_i+b_j+c$. It vanishes on chambers meeting $H$ and on every other counted chamber whose distance is at most the chosen distance. Indeed, equality of distances under the same signs on $J$ would force both chambers to contain the unique minimizer, which is impossible for positive thresholds. Ordering by increasing distance gives a triangular system with unit diagonal for the additional evaluations. This proves the bound $n$.
+
+\paragraph{Expected number of counted chambers.}
+For an oriented chamber let $A_i$ be the fraction of its isolated face on the sphere satisfying the remaining signed constraints. The circle in the plane hits the isolated face with probability $h_i=\PP(\|\Pi_Hu_i\|>s_i)$. Conditionally, averaging over its two intersection points gives the uniform distribution on the face by orthogonal invariance. Each cap cuts out an arc of length less than $\pi$. If the intersection is nonempty, we may lift these arcs to a common interval of length $2\pi$ centered at a shared point, so the intersection is connected. By radial extension, hitting the solid is equivalent to hitting this arc. Almost surely each endpoint lies on just one face. Tangencies have probability zero, and conditional on hitting a face the remaining equalities are negligible. Counting half the number of endpoints gives the hitting probability $\sum_i h_i A_i$.
+
+When the plane misses the isolated cap, the minimizer of distance under this one constraint lies on its face and is uniform there by the same invariance. Indeed the constraint must be tight by radial contraction. Single-face minima add $\sum_i(1-h_i)A_i$. Summing these contributions over chambers up to global sign gives $\sum_i F_i$.
+
+An active pair cuts out a solid with nonempty interior in the ball. On its circle of double equality the two tangential gradients are independent, so we may improve both constraints in some direction and then contract slightly into the ball. On the two faces, the fractions admitted by the other constraint are $(1-z_{ij})/2$ and $(1-z_{ji})/2$. The preceding calculation for just these two caps therefore leaves probability $(z_{ij}+z_{ji})/2$ for a positive minimum determined by two faces. Indeed, a constraint that is strict at a minimizer may be dropped without changing the distance, as one sees by starting a segment towards a putative better point. Conditional on double contact, the minimizer is uniform on the circle by invariance under isometries fixing the two normals. It therefore contributes with factor $F_e$ for the full system. A pair whose equalities have no common point on the sphere cannot contribute, since any positive reduced minimum is attained on the sphere. Pair tangencies may be excluded before passing to the limit. The remaining signs are forced and further equalities are negligible. In each case strictness of the remaining constraints does leave a solid with nonempty interior. Uniqueness of reduced minimizers precludes double counting. Hence
+\[
+ \sum_i D_i=\sum_i F_i+\tfrac12\sum_{e\ {\rm active}}
+                       (z_{ij}+z_{ji})F_e\le n .
+\]
+
+\paragraph{Translating the angles.}
+By \eqref{dw}, the derivative of $W(\sin\alpha)$ in the all-ones direction is at least $-2n/\pi$. The integrated inequality holds first on almost every interior segment parallel to this direction by Fubini, then on every such segment by continuity. It extends to zero thresholds by a limit, since the contributions of the deleted faces vanish there and the other faces see the deleted equalities on null sets only. Start at $\beta_i=\alpha_i-\min_j\alpha_j$, where at least one constraint disappears. By induction from the empty list of value one, the starting point satisfies $W(\sin\beta)\ge1-(2/\pi)\sum_i\beta_i$. Translation by $\min_j\alpha_j$ in each coordinate yields the desired bound, using $W\ge0$.
+
+Extend $S,W$ by zero if any threshold reaches one. The derivative of $r^2 S(s/r)$ equals $2rW(s/r)$ almost everywhere. The function is absolutely continuous by boundedness of the coordinate densities and vanishing up to the largest threshold. Thus
+$S(s)=\int_0^1 2r W(s/r)\dd r$.
+For $R_4\sim\chi_4$ and independent $B$ of density $2r$ on $[0,1]$, we have $B R_4\sim\chi_2$, by projecting a standard four-dimensional Gaussian onto a plane. We conclude that for Gaussian projections of rank at most four,
+\begin{equation}
+                  \PP(|X_i|>t_i\ \forall i)\ge\mathcal L(t).       \label{loi4}
+\end{equation}
+Dominated convergence in the original probabilities extends this result to nongeneric families, including repeated lines and zero thresholds.
+
+\subsection{Adding a variable and proving rigidity}
+
+\paragraph{Independent noise.}
+For five variables, write $X_5=\rho Y+\sqrt{1-\rho^2}N$ by normalizing the projection of $X_5$ onto the span of the first four. Here $0\le\rho\le1$, $N$ is standard normal independent of the span and $Y$ is a standard normal variable in that span, arbitrary if $\rho=0$. If $\rho=1$ the result already holds. Otherwise $y\mapsto\PP(|\rho y+\sqrt{1-\rho^2}N|>t_5)$ is even and nondecreasing in $|y|$ by direct differentiation. For $y\ne0$ it can thus be represented as $\PP(B<|y|)$ with $B$ independent and valued in $[0,\infty]$, possibly with atoms at zero or infinity. In particular $\E H(B)=H(t_5)$, where $H(z)=\PP(|G_1|\le z)$.
+
+For fixed positive first four thresholds, $\mathcal L(t_1,\ldots,t_4,z)$ is convex in $H(z)$. Indeed for $z>0$ there is a unique $r>\max_i t_i$, with $t_5=z$, such that $\sum_i\alpha_i=\pi/2$ for $\alpha_i=\arcsin(t_i/r)$. Differentiating the radial integral, whose integrand vanishes at $r$, gives
+\[
+ \frac{\partial\mathcal L}{\partial H(z)}
+   =-\big[1-H(\sqrt{r^2-z^2})\big].
+\]
+To check this, in the integral for the derivative in $z$ substitute $y=\sqrt{R_2^2-z^2}$ and divide by $\sqrt{2/\pi}e^{-z^2/2}$. The derivative in $H$ is nondecreasing, since
+\[
+ rr'(z)=\frac{r^2}{\sqrt{r^2-z^2}\sum_i\tan\alpha_i}\ge z
+\]
+by $\sum_{i\ne5}\tan\alpha_i\le\tan(\sum_{i\ne5}\alpha_i)=\cot\alpha_5$.
+Convexity extends to both endpoints. Apply \eqref{loi4} to $(X_1,\ldots,X_4,Y)$ with random threshold $B$ in the last coordinate, then use Jensen's inequality. This gives \eqref{loi4} for five variables of any rank. Atoms at the endpoints are handled by continuity, with $H(\infty)=1$.
+
+\paragraph{Equality.}
+For $n\le5$, integrating \eqref{loi4} at a common threshold against $2t\dd t$ gives the bound on $F$. It remains to show that for distinct lines of rank greater than two, survival is strictly greater than the reference at least near zero.
+
+Let $N$ count the strips $|X_i|\le t$ and let $\Omega(t)=\E(N-1)_+$. Survival equals $1-nH(t)+\Omega(t)$. For each plane $P$ spanned by a pair, let $k_P$ be the number of lines it contains and $\delta_{P,j}$ their successive projective gaps. Up to an error $O(t^3)$, $\Omega$ is the sum of the excesses computed separately in these planes. Indeed if the covered normals span two dimensions, they determine the unique plane with positive excess. If they span three or more, one of finitely many independent triples is covered, an event of probability $O(t^3)$ by boundedness of its joint density. Constants here may depend on the fixed family.
+
+At radius $R$ in the plane, the angular excess is the sum of the terms
+$(2\arcsin\min(1,t/R)-\delta_{P,j})_+/\pi$, by measuring the gaps and adding the total arc length minus the length of the projective circle. Substituting $R=tx$ and using dominated convergence gives
+\[
+ \lim_{t\downarrow0}\frac{\pi\Omega(t)}{t^2}
+   =\sum_P\sum_{j=1}^{k_P}\cot(\delta_{P,j}/2).
+\]
+Indeed $\int_0^\infty x(2\arcsin\min(1,1/x)-\delta)_+\dd x=\cot(\delta/2)$ by angular integration or differentiation in $\delta$ and vanishing at $\pi$.
+By convexity a plane contributes at least $k_P\cot(\pi/(2k_P))$. Now $k\mapsto\cot(\pi/(2k))/(k-1)$ is strictly decreasing for $k\ge2$ by differentiation and $\sin(\pi/k)>(\pi/k)(1-1/k)$. This last inequality follows from $\sin x\ge x-x^3/6$ and $x\le\pi/2<6/\pi$. Since $\sum_P k_P(k_P-1)=n(n-1)$ and each $k_P<n$, the limit is strictly greater than $n\cot(\pi/(2n))$, the value for the regular grid. The inequality is therefore strict on an interval of positive thresholds. Repetitions have already been excluded at a minimum and planar equality was settled at the start. This proves Proposition~\ref{lowrank} and, together with Proposition~\ref{branches}, Theorem~\ref{main}. \hfill$\square$
+
+\section{Consequences and limitations}\label{sec:last}
+
+\pa{Convex hulls of great subspheres}
+We record a consequence that depends on an identity external to this paper. For $D\ge3$ and unit normals $u_i\in\R^D$, put
+\[
+ K=\operatorname{conv}\bigcup_{i=1}^n(\mathbb S^{D-1}\cap u_i^\perp),
+ \qquad \kappa_D=\operatorname{Vol}_D(B^D).
+\]
+The manuscript \cite{Hull} gives the identity
+$\operatorname{Vol}_D(K)=\kappa_D(1-F)-\mathcal R_D$ with $\mathcal R_D\ge0$, vanishing for coplanar normals. Assuming this identity, Theorem~\ref{main} gives
+\[
+ \operatorname{Vol}_D(K)\le\kappa_D\,\frac n\pi\sin(\pi/n).
+\]
+The grid attains the bound and equality in volume forces $F=f_n$, hence the grid. The same argument applies to the identity $V_2(K)=\pi(D-1-F)$ in \cite{Hull} for the second intrinsic volume. Neither deduction enters Theorem~\ref{main}. Maximizing the volume of this hull is distinct from the problem of measuring a union of spherical zones of prescribed width.
+
+\pa{Moments and thresholds}
+The normalization \eqref{bang} holds for every configuration. Condition \eqref{sta} enters at a minimum of the quadratic cost. Applying the method to a different cost requires a new variational condition. In particular our proof does not give the comparison at every threshold in rank greater than four with six or more variables. The comparison for all strictly positive moment orders is also a separate question.
+
+\appendix
+\section{Reproducing the constant checks}\label{sec:compute}
+
+The standalone program \texttt{check.py} uses Python integers and the \texttt{Fraction} type from the standard library. In the directory containing the file, run \texttt{python -B check.py} with Python 3.10 or later and assertion optimization disabled. No input, random seed or external package is required. Each call from the main program ends with a confirmation line. An assertion failure interrupts the calculation. The checks correspond to the text as follows.
+\begin{description}
+\item[\texttt{fibre}] Estimate \eqref{covb} on three ranges, including $96$ intervals for $1\le B\le4$, followed by the polynomial change of variable for \eqref{fib}.
+\item[\texttt{local}] Cutoff derivative, loss probabilities, endpoint estimates and the comparison $3.89>3.05$ in Section~\ref{sec:near}.
+\item[\texttt{densite}] Constants in \eqref{LR} and \eqref{gg}, then the deficit bound used for \eqref{VR}.
+\item[\texttt{angular\_constants}] Tail of the expansion for \eqref{harm}, curvature in \eqref{courbe}, constants in \eqref{ea} and \eqref{cd}.
+\item[\texttt{queue}, \texttt{Dfini}] Polynomial check of \eqref{RR} and the envelope from $40$ onwards, then $272$ closed intervals for \eqref{env}.
+\item[\texttt{Efini}] Trace and Fourier tests in Section~\ref{sec:compare}, for $6\le n\le39$. Expected leaf counts are $137$, $136$, $293$ in order of the tests.
+\item[\texttt{grand}] Ellipse and trace constraints from $40$ onwards, three ranges of the Fourier sum, tail by blocks of five and final margin in \eqref{finalea}.
+\end{description}
+The expected final line is \texttt{All checks passed.} The computations establish the stated finite inequalities. The reduction of continuous parameters, the validity of the bounds and the equality arguments are proved in the text.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{Litvak} A.~E. Litvak, \emph{Around the simplex mean width conjecture}, in \emph{Analytic Aspects of Convexity}, Springer INdAM Series \textbf{25} (2018), 73--84. \href{https://doi.org/10.1007/978-3-319-71834-7_5}{doi:10.1007/978-3-319-71834-7\_5}.
+
+\bibitem{Kunisky} D. Kunisky, \emph{A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture} (2026). \href{https://arxiv.org/abs/2605.02023}{arXiv:2605.02023}.
+
+\bibitem{Small} mxym/math, \emph{The cosine covariance conjecture at all sufficiently small thresholds}, online manuscript (2026), \href{https://github.com/mxym/math/blob/7671b200ab98a5958ecd2fa796da728338519a0e/research/gaussian-minimum-small-threshold/PROOF.md}{version 7671b200}.
+
+\bibitem{Local} Anonymous, \emph{Local stability of cosine configurations for Gaussian minima}, version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.23453252}{doi:10.5281/zenodo.23453252}.
+
+\bibitem{Hull} cyclemath (ed.), \emph{Convex hulls of great subspheres and Gaussian minima}, version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.22783390}{doi:10.5281/zenodo.22783390}.
+
+\bibitem{Holm} A.~Holm, \emph{Spherical zones, Gaussian minima, and Kunisky's volumetric zone conjecture}, preprint, version V1.0 (18 December 2026). \href{https://doi.org/10.5281/zenodo.25369114}{doi:10.5281/zenodo.25369114}.
+\end{thebibliography}
+\end{document}
