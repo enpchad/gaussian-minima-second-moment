@@ -1,34 +1,58 @@
-# The Second-Moment Case of Kunisky's Gaussian Minima Conjecture
-## Sharp bound and equality cases
+# A Proof of Kunisky's Gaussian Minima Conjecture for the Second Moment
 
 **AI-generated mathematical preprint · 20 December 2026 · Awaiting independent review**
 
-[Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Check the constants](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md)
+[Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Verification](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md)
 
-How should you arrange *n* hyperplanes through the origin to minimize the mean squared distance from a standard Gaussian point to the nearest hyperplane? The proposed answer puts all the normals in one plane and spaces their lines equally.
+This repository presents a proposed proof of the second-moment case
+($p=2$) of [Kunisky's Gaussian minima conjecture](https://arxiv.org/abs/2605.02023)
+for arbitrary dimensions and correlation ranks.
 
-### Main claim
+## Main result
 
-For $n\ge 2$, let $X_1,\ldots,X_n$ be centered, jointly Gaussian random variables of unit variance. The correlation matrix may be singular. Theorem 1 proposes the sharp bound
+What is the smallest possible expected minimum of the squares of
+$n$ correlated standard Gaussian random variables?
+
+For every centered jointly Gaussian vector $(X_1,\ldots,X_n)$ with
+unit marginal variances and $n\geq 2$, the proposed sharp inequality is
 
 $$
-\mathbb{E}\left[\min_{1\le i\le n} X_i^2\right]
-\ge 1-\frac{n}{\pi}\sin\left(\frac{\pi}{n}\right).
+\mathbb E\left[\min_{1\leq i\leq n}X_i^2\right]
+\geq 1-\frac{n}{\pi}\sin\left(\frac{\pi}{n}\right).
 $$
 
-The claimed equality cases, up to sign changes and permutation, have the form
+The result includes singular correlation matrices and a complete
+characterization of equality cases.
+
+Equality is attained by the regular planar cosine configuration.
 
 $$
-X_i=G_1\cos(i\pi/n)+G_2\sin(i\pi/n),\qquad i=1,\ldots,n,
+X_i=G_1\cos(i\pi/n)+G_2\sin(i\pi/n),
+\qquad i=1,\ldots,n,
 $$
 
-where $G_1$ and $G_2$ are independent standard normal variables.
+where $G_1$ and $G_2$ are independent standard Gaussian variables.
 
-### Scope
+## Geometric interpretation
 
-[Kunisky's Conjecture 3.1](https://arxiv.org/abs/2605.02023) asks for a comparison of the survival probabilities of the minimum absolute projection at **every** positive threshold. Integrating such a comparison would give the second-moment inequality. The converse does not follow.
+How should $n$ hyperplanes through the origin be arranged to minimize
+the expected squared distance from a standard Gaussian point to the
+nearest hyperplane?
 
-This manuscript addresses the second moment in all sizes and ranks. Proposition 7 also treats the survival comparison when $n\le 5$ **or** the correlation matrix has rank at most four. The general all-threshold comparison remains outside the scope of the proposed proof.
+The proposed optimal arrangement consists of equally spaced
+hyperplanes whose normals lie in a common plane.
+
+This problem connects Gaussian probability, convex geometry,
+spherical geometry and Kunisky's volumetric zone conjecture.
+
+## Scope of the result
+
+The manuscript addresses the second moment in full generality.
+It also establishes a proposed stochastic comparison at every
+positive threshold for up to five variables or correlation matrices
+of rank at most four.
+
+The general all-threshold conjecture remains open.
 
 **Related work.** In [*The Weighted Volumetric Zone Conjecture in Rank at Most Four*](https://github.com/cyclemath/weighted-volumetric-zone-conjecture/tree/761da41fdb3334606ebaf8311897f60297aa25c0) (21 December 2026), cyclemath proposes a weighted spherical comparison. Its Gaussian consequence overlaps with the rank-at-most-four case of Proposition 7. Proposition 7 also covers five variables of rank five.
 
