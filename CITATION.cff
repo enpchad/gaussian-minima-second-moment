@@ -8,7 +8,7 @@ authors:
   - name: "enpchad/kunisky-gaussian-minima"
 contact:
   - alias: "enpchad"
-repository-code: "https://github.com/enpchad/gaussian-minima-second-moment"
+repository-code: "https://github.com/enpchad/kunisky-gaussian-minima"
 abstract: >-
   Python code for checking finite inequalities in the proposed proof of the
   sharp second-moment bound for Gaussian minima. OpenAI Codex generated the
