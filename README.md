@@ -30,6 +30,8 @@ where $G_1$ and $G_2$ are independent standard normal variables.
 
 This manuscript addresses the second moment in all sizes and ranks. Proposition 7 also treats the survival comparison when $n\le 5$ **or** the correlation matrix has rank at most four. The general all-threshold comparison remains outside the scope of the proposed proof.
 
+**Related work.** In [*The Weighted Volumetric Zone Conjecture in Rank at Most Four*](https://github.com/cyclemath/weighted-volumetric-zone-conjecture/tree/761da41fdb3334606ebaf8311897f60297aa25c0) (21 December 2026), cyclemath proposes a weighted spherical comparison. Its Gaussian consequence overlaps with the rank-at-most-four case of Proposition 7. Proposition 7 also covers five variables of rank five.
+
 ### Reproduce the arithmetic
 
 From the repository root, run [the script](check.py) with Python 3.10 or later and assertions enabled.
@@ -46,7 +48,7 @@ I initiated and coordinated the project. OpenAI Codex generated the mathematical
 
 To cite the unsigned manuscript, start with the title.
 
-> *The minimum of squared Gaussian projections. Sharp bound and equality cases.* AI-generated mathematical preprint, manuscript dated 20 December 2026. Project coordinated by enpchad. [Repository](https://github.com/enpchad/gaussian-minima-second-moment).
+> *The minimum of squared Gaussian projections. Sharp bound and equality cases.* AI-generated mathematical preprint, manuscript dated 20 December 2026. Project coordinated by enpchad. [Repository](https://github.com/enpchad/kunisky-gaussian-minima).
 
 The [citation metadata](CITATION.cff) cover the verification software. For a precise reference, include the commit identifier of the version you used.
 
