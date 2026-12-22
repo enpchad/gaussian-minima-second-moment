@@ -5,7 +5,7 @@ message: >-
   Cite this record for the verification software. For the unsigned
   mathematical preprint, use the title and manuscript date in README.md.
 authors:
-  - name: "enpchad/gaussian-minima-second-moment"
+  - name: "enpchad/kunisky-gaussian-minima"
 contact:
   - alias: "enpchad"
 repository-code: "https://github.com/enpchad/gaussian-minima-second-moment"
