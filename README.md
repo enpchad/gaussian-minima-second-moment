@@ -1,4 +1,4 @@
-# The minimum of squared Gaussian projections
+# The Second-Moment Case of Kunisky's Gaussian Minima Conjecture
 ## Sharp bound and equality cases
 
 **AI-generated mathematical preprint · 20 December 2026 · Awaiting independent review**
