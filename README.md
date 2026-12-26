@@ -2,7 +2,7 @@
 
 **AI-generated mathematical preprint · 20 December 2026 · Awaiting independent review**
 
-[Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Verification](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md)
+[Article page](https://enpchad.github.io/papers/gaussian-minima/) · [Read the paper (PDF)](Paper.pdf) · [LaTeX source](Paper.tex) · [Verification](VERIFICATION.md) · [Research process](AI_DISCLOSURE.md) · [Research index](https://enpchad.github.io/)
 
 This repository presents a proposed proof of the second-moment case
 ($p=2$) of [Kunisky's Gaussian minima conjecture](https://arxiv.org/abs/2605.02023)
